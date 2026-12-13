@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUSTRE — Detailing Atelier</title>
+  <meta
+    name="description"
+    content="LUSTRE Detailing Atelier — Paint correction, 9H ceramic coating, self-healing protection film, and colour-change wraps in Los Angeles."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Skip to main content for keyboard users -->
+  <a class="skip-link" href="#hero">Skip to content</a>
+
+  <!-- Fixed 3D Studio Stage -->
+  <div class="stage-viewport" aria-hidden="true">
+    <canvas id="studio-canvas"></canvas>
+    <img
+      id="car-fallback-img"
+      class="car-fallback"
+      src="./assets/car-fallback.svg"
+      alt="Black convertible sports car in charcoal detailing studio"
+      hidden
+    />
+    <div class="stage-vignette"></div>
+  </div>
+
+  <!-- Loading indicator (non-blocking) -->
+  <div id="studio-loader" class="studio-loader" role="status" aria-live="polite">
+    <span class="studio-loader-dot"></span>
+    <span id="studio-loader-text">Loading 3D studio…</span>
+  </div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="nav-shell">
+    <nav class="pill-nav" aria-label="Primary navigation">
+      <a href="#hero" class="pill-brand" id="nav-brand">LUSTRE</a>
+      <ul class="pill-links" id="nav-links"></ul>
+      <a href="#booking" class="pill-cta" id="nav-cta">Book an inspection</a>
+    </nav>
+  </header>
+
+  <!-- Persistent Telemetry HUD (bottom-left) -->
+  <aside class="hud-telemetry" aria-label="Studio telemetry">
+    <div class="hud-row">
+      <span class="hud-key">PAINT</span>
+      <span class="hud-val" id="hud-paint">OBSIDIAN · GLOSS</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-key">CAMERA</span>
+      <span class="hud-val" id="hud-camera">224° / 08°</span>
+    </div>
+  </aside>
+
+  <!-- Right-edge Section Progress Indicator -->
+  <nav class="progress-rail" aria-label="Section progress" id="progress-rail"></nav>
+
+  <!-- Scrollable Story & Content -->
+  <main id="scroll-story" class="scroll-story">
+    <!-- HERO -->
+    <section id="hero" class="story-section section-hero" data-section="hero">
+      <div class="hero-backdrop-wordmark" id="hero-wordmark" aria-hidden="true">LUSTRE</div>
+
+      <div class="hero-side-meta">
+        <div class="meta-block meta-left" id="hero-meta-left"></div>
+        <div class="meta-block meta-right" id="hero-meta-right"></div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <h1 class="hero-headline" id="hero-headline"></h1>
+        <div class="hero-scroll-cue" id="hero-scroll-cue">
+          <span id="hero-scroll-text">SCROLL TO INSPECT</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </div>
+        <a href="#booking" class="ivory-btn hero-cta" id="hero-cta">
+          <span>Book an inspection</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4 SCROLL-DRIVEN SERVICE SECTIONS (Populated from config.js) -->
+    <div id="services-container"></div>
+
+    <!-- MARQUEE DIVIDER -->
+    <section class="marquee-section" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </section>
+
+    <!-- BOOKING & PRICING PACKAGES + FOOTER -->
+    <section id="booking" class="story-section section-booking" data-section="booking">
+      <div class="booking-inner">
+        <div class="booking-header">
+          <div class="booking-copy">
+            <h2 class="booking-title" id="booking-title"></h2>
+            <p class="booking-subtitle" id="booking-subtitle"></p>
+          </div>
+          <button type="button" class="ivory-btn booking-trigger" id="booking-open-btn">
+            <span id="booking-cta-label">Request a slot</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div id="pricing" class="packages-grid" role="region" aria-label="Service packages"></div>
+
+        <footer class="site-footer" id="site-footer">
+          <p class="footer-studio" id="footer-studio"></p>
+          <p class="footer-attribution" id="footer-attribution"></p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Inspection Booking Modal -->
+  <div
+    id="booking-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <p class="tech-label">INSPECTION REQUEST</p>
+          <h3 id="booking-modal-title" class="modal-heading">Schedule your 30-minute studio inspection</h3>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="booking-close-btn"
+          aria-label="Close inspection request dialog"
+        >
+          ✕
+        </button>
+      </div>
+      <p class="modal-sub" id="booking-modal-sub"></p>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="form-grid" id="booking-form-fields"></div>
+
+        <div class="form-field">
+          <label for="booking-package">Package interest</label>
+          <select id="booking-package" name="package">
+            <option value="Inspection only">Inspection only (30 min paint measurement)</option>
+            <option value="GLOSS ($900 / 2 days)">GLOSS — $900 / 2 days</option>
+            <option value="SHIELD ($2,400 / 4 days)">SHIELD — $2,400 / 4 days</option>
+            <option value="SIGNATURE ($7,800 / 6 days)">SIGNATURE — $7,800 / 6 days</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="booking-notes">Notes (optional)</label>
+          <textarea
+            id="booking-notes"
+            name="notes"
+            rows="2"
+            placeholder="Current paint condition, wrap colour preference, or questions…"
+          ></textarea>
+        </div>
+
+        <div id="booking-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+        <div class="form-actions">
+          <button type="button" class="ghost-btn" id="booking-cancel-btn">Cancel</button>
+          <button type="submit" class="ivory-btn" id="booking-submit-btn">Confirm inspection request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

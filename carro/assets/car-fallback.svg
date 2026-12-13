@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="LUSTRE Studio Convertible Sports Car Fallback">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#2e3037" />
+      <stop offset="52%" stop-color="#141418" />
+      <stop offset="100%" stop-color="#070709" />
+    </radialGradient>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0b0e" stop-opacity="0" />
+      <stop offset="45%" stop-color="#060608" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#040405" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#25272d" />
+      <stop offset="40%" stop-color="#0b0b0e" />
+      <stop offset="100%" stop-color="#18191e" />
+    </linearGradient>
+    <linearGradient id="hexHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f4f1ea" stop-opacity="0.05" />
+      <stop offset="50%" stop-color="#f4f1ea" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#f4f1ea" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#studioGlow)" />
+  <rect y="480" width="1600" height="420" fill="url(#floorFade)" />
+  <ellipse cx="800" cy="610" rx="440" ry="42" fill="#000000" opacity="0.72" />
+  <!-- Stylized convertible silhouette -->
+  <g transform="translate(360, 355)">
+    <path d="M90 195 C110 140, 220 112, 345 104 L435 46 C460 32, 495 36, 515 56 L555 96 C665 98, 765 106, 825 135 C860 152, 875 182, 868 205 L780 212 C765 162, 695 162, 680 212 L290 212 C275 162, 205 162, 190 212 L88 208 Z" fill="url(#carBody)" stroke="rgba(244,241,234,0.22)" stroke-width="2" />
+    <path d="M165 142 C255 122, 345 118, 445 118" fill="none" stroke="url(#hexHighlight)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="240" cy="212" r="56" fill="#09090b" stroke="rgba(244,241,234,0.2)" stroke-width="3" />
+    <circle cx="240" cy="212" r="32" fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="2" />
+    <circle cx="730" cy="212" r="56" fill="#09090b" stroke="rgba(244,241,234,0.2)" stroke-width="3" />
+    <circle cx="730" cy="212" r="32" fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="2" />
+  </g>
+</svg>

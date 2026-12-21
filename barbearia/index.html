@@ -1,0 +1,2155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Corte Nobre | Barbearia com agendamento online</title>
+<meta name="description" content="Escolha o serviço, o barbeiro, o dia e o horário em menos de um minuto. Cortes clássicos, degradê e barba na toalha quente.">
+<meta name="theme-color" content="#000000">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Corte Nobre">
+<meta property="og:title" content="Corte Nobre | Barbearia com agendamento online">
+<meta property="og:description" content="Escolha o serviço, o dia e o horário em menos de um minuto. Agendamento direto pelo WhatsApp.">
+
+<!-- Favicon inline SVG na identidade preto e osso -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ece9e3'%3ECN%3C/text%3E%3C/svg%3E">
+
+<!-- Fontes sem bloquear a renderização inicial -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Unbounded:wght@200;300;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Unbounded:wght@200;300;800&display=swap" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Unbounded:wght@200;300;800&display=swap">
+</noscript>
+
+<!-- Dados estruturados SEO (JSON-LD BarberShop — dados de exemplo) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  "name": "Corte Nobre Barbearia (Exemplo)",
+  "description": "Barbearia especializada em corte na tesoura, degradê e barba na toalha quente com agendamento online.",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Exemplo, 123",
+    "addressLocality": "Rio de Janeiro",
+    "addressRegion": "RJ",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "20:00"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "148"
+  }
+}
+</script>
+
+<style>
+:root {
+  /* Cores base obrigatórias */
+  --preto: #000;
+  --osso: #ece9e3;
+  --cinza: #8d8a84;
+  --ag-bg: #0e0e0e;
+
+  /* Tons derivados exclusivamente das cores base */
+  --preto-card: #0c0c0c;
+  --preto-borda: rgba(236, 233, 227, 0.16);
+  --preto-txt-sec: #bab6ae;
+  --osso-bg: #ece9e3;
+  --osso-fg: #000000;
+  --osso-card: #e3dfd7;
+  --osso-borda: rgba(0, 0, 0, 0.16);
+  --osso-txt-sec: #4b4944;
+  --osso-hover: rgba(0, 0, 0, .05);
+
+  /* Tipografia preservada */
+  --fd: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --fc: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* Ritmo fluido mobile-first */
+  --pad-x: clamp(1.25rem, 5vw, 5rem);
+  --sec-y: clamp(4.5rem, 12vh, 9rem);
+}
+
+/* MODO NOTURNO (ativado ao clicar no botão do menu) */
+html.modo-noturno {
+  --osso-bg: #0d0d0d;
+  --osso-fg: #ece9e3;
+  --osso-card: #161616;
+  --osso-borda: rgba(236, 233, 227, 0.14);
+  --osso-txt-sec: #a6a198;
+  --osso-hover: rgba(236, 233, 227, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background: var(--preto);
+}
+body {
+  font: 400 1rem/1.55 var(--fc);
+  color: var(--osso);
+  background: var(--preto);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body.intro-ativa { overflow: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Link de acessibilidade para teclado */
+.skip {
+  position: fixed;
+  top: -100px;
+  left: var(--pad-x);
+  z-index: 120;
+  padding: .75rem 1.2rem;
+  border-radius: 99px;
+  background: var(--osso);
+  color: var(--preto);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .2s;
+}
+.skip:focus { top: 14px; }
+
+/* INTRO ANIMADA ANTES DO SITE (PEQUENA -> NORMAL -> PEQUENA) */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--preto);
+  transition: opacity .5s ease, visibility .5s ease;
+}
+.intro.saindo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-palco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 240px;
+}
+.intro-luz {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 233, 227, .22) 0%, rgba(236, 233, 227, .06) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(.25);
+  animation: introLuz 2.5s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.intro-logo {
+  position: relative;
+  width: 112px;
+  height: 168px;
+  transform: scale(.16);
+  opacity: 0;
+  animation: introEscala 2.5s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.intro-listras {
+  animation: introGiro .9s linear infinite;
+}
+.intro-pular {
+  position: fixed;
+  right: var(--pad-x);
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  min-width: 44px;
+  min-height: 44px;
+  padding: .6rem 1.15rem;
+  border-radius: 99px;
+  font-size: .88rem;
+  color: var(--cinza);
+  box-shadow: inset 0 0 0 1px var(--preto-borda);
+  transition: color .2s, background-color .2s;
+}
+.intro-pular:hover {
+  color: var(--osso);
+  background: rgba(236, 233, 227, .08);
+}
+
+@keyframes introEscala {
+  0%   { transform: scale(.16); opacity: 0; }
+  14%  { opacity: 1; }
+  38%  { transform: scale(1); opacity: 1; }
+  65%  { transform: scale(1); opacity: 1; }
+  92%  { transform: scale(.16); opacity: 1; }
+  100% { transform: scale(.12); opacity: 0; }
+}
+@keyframes introLuz {
+  0%   { transform: scale(.25); opacity: 0; }
+  38%  { transform: scale(1); opacity: 1; }
+  65%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(.25); opacity: 0; }
+}
+@keyframes introGiro {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-28px); }
+}
+
+/* NAVEGAÇÃO SUPERIOR COM EFEITO DE VIDRO */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: max(16px, env(safe-area-inset-top, 0px)) var(--pad-x) 16px;
+  background: rgba(0, 0, 0, 0.52);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--preto-borda);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 233, 227, 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  color: var(--osso);
+}
+.logo {
+  font: 300 .95rem var(--fd);
+  letter-spacing: -.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo b { font-weight: 800; }
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: .9rem;
+}
+.nav-links a {
+  text-decoration: none;
+  opacity: .8;
+  transition: opacity .2s;
+}
+.nav-links a:hover { opacity: 1; }
+@media (min-width: 920px) {
+  .nav-links { display: flex; }
+}
+
+.nav-acoes {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.nav-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 42px;
+  min-height: 42px;
+  padding: .55rem .85rem;
+  border-radius: 99px;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--osso);
+  background: rgba(236, 233, 227, 0.06);
+  box-shadow: inset 0 0 0 1px var(--preto-borda);
+  transition: background-color .2s, color .2s, transform .2s;
+  white-space: nowrap;
+}
+.nav-ctrl:hover {
+  background: rgba(236, 233, 227, 0.14);
+}
+.nav-ctrl:active {
+  transform: scale(.97);
+}
+.nav-ctrl[aria-pressed="true"] {
+  background: rgba(236, 233, 227, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(236, 233, 227, 0.38);
+}
+.nav-ctrl svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.nav-ctrl .ctrl-txt {
+  display: none;
+}
+@media (min-width: 540px) {
+  .nav-ctrl .ctrl-txt { display: inline; }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .78em 1.4em;
+  border-radius: 99px;
+  background: var(--osso);
+  color: var(--preto);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s, background-color .2s, color .2s;
+}
+.pill:hover { transform: scale(1.03); }
+.pill:active { transform: scale(.99); }
+.pill.ghost {
+  background: transparent;
+  color: var(--osso);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .36);
+}
+.pill.ghost-dark {
+  background: transparent;
+  color: var(--preto);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .28);
+}
+.pill.dark {
+  background: var(--preto);
+  color: var(--osso);
+}
+.pill:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* UTILITÁRIOS DE SEÇÃO ALTERNADA (PRETO <-> OSSO / NOTURNO) */
+.sec-preto { background: var(--preto); color: var(--osso); padding: var(--sec-y) var(--pad-x); }
+.sec-osso {
+  background: var(--osso-bg);
+  color: var(--osso-fg);
+  padding: var(--sec-y) var(--pad-x);
+  transition: background-color .3s ease, color .3s ease;
+}
+.wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+.kicker {
+  display: inline-block;
+  font: 300 .78rem var(--fd);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  margin-bottom: .9rem;
+}
+.sec-osso .kicker { color: var(--osso-txt-sec); }
+
+h2 {
+  font: 300 clamp(1.85rem, 5.6vw, 4.2rem)/1.05 var(--fd);
+  letter-spacing: -.04em;
+}
+h2 b { font-weight: 800; }
+
+.sub-sec {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  color: var(--preto-txt-sec);
+}
+.sec-osso .sub-sec { color: var(--osso-txt-sec); }
+
+/* 1. HERO (PRETO) — PRESERVADO */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding: 6rem var(--pad-x) max(6vh, env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--preto);
+}
+.mark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 3vw;
+  font-family: var(--fd);
+  line-height: .84;
+  letter-spacing: -.05em;
+  pointer-events: none;
+}
+.mark span { display: block; overflow: hidden; padding: .05em 0; }
+.mark i { display: block; font-style: normal; font-size: clamp(3.5rem, 18vw, 17rem); }
+.w1 i { font-weight: 200; color: #55534f; }
+.w2 { text-align: right; }
+.w2 i { font-weight: 800; color: #8c8a85; }
+
+.mark.on {
+  -webkit-mask-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 40%), #000 8%, transparent 72%);
+  mask-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 40%), #000 8%, transparent 72%);
+}
+.mark.on .w1 i,
+.mark.on .w2 i { color: #fff; }
+
+/* Alternativa leve em CSS caso WebGL não esteja disponível */
+.hero-luz-css {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle 340px at var(--x, 50%) var(--y, 40%), rgba(236, 233, 227, 0.13), transparent 72%);
+}
+.hero.sem-webgl .hero-luz-css { display: block; }
+
+#cena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.txt { position: relative; z-index: 3; max-width: 28rem; }
+.txt p { font-size: clamp(1.02rem, 1.5vw, 1.15rem); color: var(--preto-txt-sec); margin-bottom: 1.35rem; }
+.bt { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+/* 2. SERVIÇOS (OSSO / NOTURNO) */
+.lista { list-style: none; padding: 0; margin-top: clamp(2.5rem, 6vh, 4.5rem); border-top: 1px solid var(--osso-borda); }
+.row {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: .85rem;
+  align-items: center;
+  width: 100%;
+  min-height: 72px;
+  text-align: left;
+  padding: 1.25rem .25rem;
+  border-bottom: 1px solid var(--osso-borda);
+  transition: padding .25s, background-color .25s;
+}
+@media (min-width: 640px) {
+  .row { grid-template-columns: 3rem 1fr auto; gap: 1.2rem; padding: 1.4rem .5rem; }
+  .row:hover { padding-inline: 1rem; background: var(--osso-hover); }
+}
+.row:focus-visible { background: var(--osso-hover); }
+.n { font: 300 .85rem var(--fd); color: var(--osso-txt-sec); }
+.nm b { display: block; font-size: clamp(1.05rem, 1.6vw, 1.2rem); margin-bottom: .15rem; }
+.nm small { display: block; color: var(--osso-txt-sec); font-size: .92rem; }
+.pr {
+  font: 800 clamp(1.05rem, 1.6vw, 1.2rem) var(--fd);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+/* 3. BARBEIROS — PAINÉIS EXPANSÍVEIS AO TOQUE (PRETO) */
+.barb-lista {
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+  border-top: 1px solid var(--preto-borda);
+}
+.barb-item { border-bottom: 1px solid var(--preto-borda); }
+.barb-btn {
+  width: 100%;
+  min-height: 76px;
+  padding: 1.35rem 0;
+  display: grid;
+  grid-template-columns: 3.35rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+  transition: opacity .2s;
+}
+.barb-btn:hover { opacity: .9; }
+.barb-ini {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font: 800 .85rem var(--fd);
+  background: var(--preto-card);
+  color: var(--osso);
+  box-shadow: inset 0 0 0 1px var(--preto-borda);
+}
+.barb-ini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.barb-btn[aria-expanded="true"] .barb-ini {
+  background: var(--osso);
+  color: var(--preto);
+}
+.barb-head b {
+  display: block;
+  font: 300 clamp(1.15rem, 2.2vw, 1.55rem) var(--fd);
+  letter-spacing: -.03em;
+}
+.barb-head span {
+  display: block;
+  font-size: .92rem;
+  color: var(--cinza);
+  margin-top: .15rem;
+}
+.barb-ico {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px var(--preto-borda);
+  font: 300 1.2rem var(--fd);
+  transition: transform .3s ease, background-color .2s, color .2s;
+}
+.barb-btn[aria-expanded="true"] .barb-ico {
+  transform: rotate(45deg);
+  background: var(--osso);
+  color: var(--preto);
+}
+.barb-painel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .32s ease;
+}
+.barb-painel.aberto { grid-template-rows: 1fr; }
+.barb-inner { overflow: hidden; }
+.barb-conteudo {
+  padding: .25rem 0 1.75rem;
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 720px) {
+  .barb-conteudo {
+    padding-left: 4.1rem;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+.barb-bio { color: var(--preto-txt-sec); max-width: 38rem; }
+.barb-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+.barb-tag {
+  font-size: .82rem;
+  padding: .35rem .75rem;
+  border-radius: 99px;
+  background: var(--preto-card);
+  color: var(--osso);
+  box-shadow: inset 0 0 0 1px var(--preto-borda);
+}
+
+/* 4. GALERIA DE CORTES COM FILTRO (OSSO / NOTURNO) */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: clamp(2rem, 4.5vh, 3rem);
+}
+.filtro-btn {
+  min-height: 44px;
+  padding: .6rem 1.15rem;
+  border-radius: 99px;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--osso-fg);
+  box-shadow: inset 0 0 0 1px var(--osso-borda);
+  transition: background-color .2s, color .2s;
+}
+.filtro-btn:hover { background: var(--osso-hover); }
+.filtro-btn[aria-pressed="true"] {
+  background: var(--osso-fg);
+  color: var(--osso-bg);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.gal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+@media (min-width: 640px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .gal-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.corte-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--osso-card);
+  box-shadow: inset 0 0 0 1px var(--osso-borda);
+  transition: background-color .3s ease;
+}
+.corte-arte {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--preto);
+  color: var(--osso);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.corte-arte img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.corte-arte svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.corte-selo {
+  position: absolute;
+  top: .85rem;
+  left: .85rem;
+  padding: .3rem .7rem;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .78);
+  color: var(--osso);
+  font-size: .75rem;
+  letter-spacing: .02em;
+  box-shadow: inset 0 0 0 1px rgba(236, 233, 227, .2);
+}
+.corte-corpo {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+.corte-corpo h3 {
+  font: 300 1.2rem var(--fd);
+  letter-spacing: -.03em;
+}
+.corte-corpo p { font-size: .93rem; color: var(--osso-txt-sec); }
+.corte-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--osso-borda);
+  font-size: .85rem;
+  color: var(--osso-txt-sec);
+}
+.link-acao {
+  font-weight: 700;
+  color: var(--osso-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 5. PLANOS MENSAIS (PRETO) */
+.planos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+@media (min-width: 860px) {
+  .planos-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+}
+.plano-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.75rem;
+  border-radius: 22px;
+  background: var(--preto-card);
+  box-shadow: inset 0 0 0 1px var(--preto-borda);
+}
+.plano-card.destaque {
+  box-shadow: inset 0 0 0 2px var(--osso);
+}
+.plano-topo { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.plano-nome {
+  font: 300 1.25rem var(--fd);
+  letter-spacing: -.03em;
+}
+.plano-badge {
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .3rem .7rem;
+  border-radius: 99px;
+  background: var(--osso);
+  color: var(--preto);
+}
+.plano-preco {
+  margin-top: 1rem;
+  font: 800 clamp(2rem, 3.5vw, 2.6rem)/1 var(--fd);
+  letter-spacing: -.04em;
+}
+.plano-preco small {
+  font: 400 .9rem var(--fc);
+  color: var(--cinza);
+  letter-spacing: 0;
+}
+.plano-desc { color: var(--preto-txt-sec); font-size: .95rem; margin-top: .75rem; }
+.plano-benef {
+  list-style: none;
+  padding: 1.25rem 0 0;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--preto-borda);
+  display: grid;
+  gap: .65rem;
+  font-size: .94rem;
+  color: var(--osso);
+}
+.plano-benef li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+}
+.plano-benef li::before {
+  content: "—";
+  color: var(--cinza);
+  flex-shrink: 0;
+}
+
+/* 6. AVALIAÇÕES COM NOTA GRANDE (OSSO / NOTURNO) */
+.aval-topo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: end;
+}
+@media (min-width: 820px) {
+  .aval-topo { grid-template-columns: 1.2fr auto; }
+}
+.nota-box {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.35rem 1.65rem;
+  border-radius: 22px;
+  background: var(--osso-card);
+  box-shadow: inset 0 0 0 1px var(--osso-borda);
+  transition: background-color .3s ease;
+}
+.nota-num {
+  font: 800 clamp(3.6rem, 9vw, 6.2rem)/.92 var(--fd);
+  letter-spacing: -.05em;
+  color: var(--osso-fg);
+}
+.nota-meta b { display: block; font-size: 1rem; }
+.nota-meta span { display: block; font-size: .88rem; color: var(--osso-txt-sec); margin-top: .2rem; }
+.estrelas {
+  letter-spacing: .12em;
+  font-size: .95rem;
+  color: var(--osso-fg);
+  margin-bottom: .25rem;
+}
+
+.aval-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: clamp(2.2rem, 5vh, 3.5rem);
+}
+@media (min-width: 720px) { .aval-grid { grid-template-columns: repeat(3, 1fr); } }
+.aval-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--osso-card);
+  box-shadow: inset 0 0 0 1px var(--osso-borda);
+  transition: background-color .3s ease;
+}
+.aval-texto { font-size: 1rem; color: var(--osso-fg); }
+.aval-autor {
+  padding-top: .9rem;
+  border-top: 1px solid var(--osso-borda);
+  font-size: .88rem;
+}
+.aval-autor b { display: block; }
+.aval-autor span { color: var(--osso-txt-sec); }
+
+/* 7. RODAPÉ (PRETO) */
+.rod {
+  background: var(--preto);
+  color: var(--osso);
+  padding: var(--sec-y) var(--pad-x) max(7vh, env(safe-area-inset-bottom, 0px));
+}
+.rod-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.2rem;
+  justify-items: start;
+}
+.gr { font: 300 clamp(1.9rem, 6vw, 4.4rem)/1.04 var(--fd); letter-spacing: -.04em; }
+.gr b { font-weight: 800; display: block; }
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--preto-borda);
+  color: var(--preto-txt-sec);
+}
+.info b { color: var(--osso); }
+.nota-exemplo {
+  font-size: .82rem;
+  color: var(--cinza);
+}
+
+/* MODAL DE AGENDAMENTO (#0e0e0e PRESERVADO) */
+dialog {
+  margin: auto;
+  width: min(94vw, 540px);
+  max-height: 90svh;
+  overflow: auto;
+  border: 0;
+  border-radius: 22px;
+  background: var(--ag-bg);
+  color: var(--osso);
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  box-shadow: 0 30px 80px #000;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, .74);
+  backdrop-filter: blur(6px);
+}
+.ag-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .35rem;
+}
+.st { font-size: .88rem; color: var(--cinza); }
+.fechar-x {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--cinza);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+.fechar-x:hover { color: var(--osso); }
+dialog h3 {
+  font: 300 clamp(1.35rem, 3.5vw, 1.6rem) var(--fd);
+  letter-spacing: -.04em;
+  margin-bottom: 1.1rem;
+}
+dialog h3:focus { outline: none; }
+.ag-sublabel {
+  display: block;
+  font-size: .88rem;
+  color: var(--cinza);
+  margin: 1.1rem 0 .55rem;
+}
+.opt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  min-height: 48px;
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  margin-bottom: .5rem;
+  text-align: left;
+  transition: background-color .15s, color .15s;
+}
+.opt:hover { background: rgba(255, 255, 255, .05); }
+.opt[aria-pressed="true"] {
+  background: var(--osso);
+  color: var(--preto);
+  font-weight: 700;
+  box-shadow: none;
+}
+.opt small { opacity: .75; font-weight: 400; }
+
+.barb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.barb-pills .opt {
+  width: auto;
+  margin: 0;
+  padding: .65rem .95rem;
+  min-height: 42px;
+  font-size: .92rem;
+}
+
+.dias {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  padding-bottom: .35rem;
+}
+.dias .opt {
+  flex: 0 0 4.4rem;
+  flex-direction: column;
+  margin: 0;
+  gap: .15rem;
+  justify-content: center;
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+}
+@media (min-width: 440px) {
+  .grade { grid-template-columns: repeat(4, 1fr); }
+}
+.grade .opt { justify-content: center; margin: 0; padding: .7rem 0; }
+
+.campo { margin-top: .9rem; }
+.campo label {
+  display: block;
+  font-size: .9rem;
+  color: var(--preto-txt-sec);
+  margin-bottom: .4rem;
+}
+dialog input {
+  width: 100%;
+  min-height: 48px;
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: var(--preto);
+  color: var(--osso);
+  font: inherit;
+}
+dialog input[aria-invalid="true"] { border-color: #ff9d8f; }
+#resumo { color: var(--preto-txt-sec); line-height: 1.5; }
+#erro { color: #ff9d8f; font-size: .92rem; margin-top: .5rem; }
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.acoes-dir { display: flex; gap: .6rem; margin-left: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .intro { display: none !important; }
+}
+</style>
+</head>
+<body class="intro-ativa">
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ÁUDIO DE FUNDO (coloque o arquivo na mesma pasta ou ajuste CFG.musica) -->
+<audio id="bg-music" loop preload="auto"></audio>
+
+<!-- INTRO ANIMADA: PEQUENA -> NORMAL -> PEQUENA -->
+<div class="intro" id="intro" role="presentation">
+  <div class="intro-palco" aria-hidden="true">
+    <div class="intro-luz"></div>
+    <svg class="intro-logo" viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="cilindro-clip">
+          <rect x="34" y="64" width="52" height="110" rx="4"/>
+        </clipPath>
+      </defs>
+      <!-- Esfera superior -->
+      <circle cx="60" cy="28" r="22" fill="#ece9e3"/>
+      <path d="M67 14a13 13 0 0 1 8 10" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Base superior -->
+      <rect x="44" y="47" width="32" height="8" rx="4" fill="#ece9e3"/>
+      <rect x="28" y="54" width="64" height="10" rx="5" fill="#ece9e3"/>
+      <!-- Cilindro com listras em espiral -->
+      <rect x="34" y="64" width="52" height="110" rx="3" fill="#000" stroke="#ece9e3" stroke-width="3"/>
+      <g clip-path="url(#cilindro-clip)">
+        <g class="intro-listras" fill="#ece9e3">
+          <polygon points="24,62 96,26 96,40 24,76"/>
+          <polygon points="24,90 96,54 96,68 24,104"/>
+          <polygon points="24,118 96,82 96,96 24,132"/>
+          <polygon points="24,146 96,110 96,124 24,160"/>
+          <polygon points="24,174 96,138 96,152 24,188"/>
+          <polygon points="24,202 96,166 96,180 24,216"/>
+        </g>
+      </g>
+      <!-- Base inferior -->
+      <rect x="28" y="174" width="64" height="10" rx="5" fill="#ece9e3"/>
+      <rect x="40" y="184" width="40" height="8" rx="4" fill="#ece9e3"/>
+      <circle cx="60" cy="197" r="9" fill="#ece9e3"/>
+    </svg>
+  </div>
+  <button type="button" class="intro-pular" id="intro-pular" aria-label="Pular animação inicial">Pular</button>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#topo" aria-label="Corte Nobre — voltar ao topo">corte <b>nobre</b></a>
+  <nav class="nav-links" aria-label="Navegação principal">
+    <a href="#servicos">Serviços</a>
+    <a href="#barbeiros">Barbeiros</a>
+    <a href="#galeria">Cortes</a>
+    <a href="#planos">Planos</a>
+    <a href="#avaliacoes">Avaliações</a>
+  </nav>
+  <div class="nav-acoes">
+    <button type="button" class="nav-ctrl" id="btn-tema" aria-pressed="false" aria-label="Ativar modo noturno" title="Alternar modo claro e noturno">
+      <svg id="ico-tema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <span class="ctrl-txt" id="txt-tema">Noturno</span>
+    </button>
+    <button type="button" class="nav-ctrl" id="btn-musica" aria-pressed="true" aria-label="Desativar música de fundo" title="Ligar ou desligar música de fundo">
+      <svg id="ico-musica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <span class="ctrl-txt" id="txt-musica">Som</span>
+    </button>
+    <button type="button" class="pill" data-abrir>Agendar</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- SEÇÃO 1: HERO (PRETO) -->
+  <section class="hero" id="topo" aria-label="Apresentação Corte Nobre">
+    <h1 class="mark" aria-label="Corte Nobre">
+      <span class="w1"><i>corte</i></span>
+      <span class="w2"><i>nobre</i></span>
+    </h1>
+    <div class="mark on" aria-hidden="true">
+      <span class="w1"><i>corte</i></span>
+      <span class="w2"><i>nobre</i></span>
+    </div>
+    <div class="hero-luz-css" aria-hidden="true"></div>
+    <canvas id="cena" aria-hidden="true"></canvas>
+
+    <div class="txt">
+      <p>Você escolhe o corte. A gente cuida do resto, e você marca o horário em menos de um minuto.</p>
+      <div class="bt">
+        <button type="button" class="pill" data-abrir>Agendar horário</button>
+        <a class="pill ghost" href="#servicos">Ver preços</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: SERVIÇOS (OSSO / NOTURNO) -->
+  <section class="sec-osso" id="servicos" aria-labelledby="tit-servicos">
+    <div class="wrap">
+      <span class="kicker">Serviços e valores</span>
+      <h2 id="tit-servicos">Todo corte tem preço<br><b>e tempo certo.</b></h2>
+      <ul class="lista" id="lista"></ul>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: BARBEIROS (PRETO — PAINÉIS QUE EXPANDEM AO TOQUE) -->
+  <section class="sec-preto" id="barbeiros" aria-labelledby="tit-barbeiros">
+    <div class="wrap">
+      <span class="kicker">Equipe (perfis de exemplo)</span>
+      <h2 id="tit-barbeiros">Mão firme e olhar<br><b>de quem entende.</b></h2>
+      <p class="sub-sec">Toque no nome de cada profissional para ver especialidades, dias de atendimento e agendar direto na cadeira dele.</p>
+      <div class="barb-lista" id="lista-barbeiros"></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: GALERIA DE CORTES COM FILTRO (OSSO / NOTURNO) -->
+  <section class="sec-osso" id="galeria" aria-labelledby="tit-galeria">
+    <div class="wrap">
+      <span class="kicker">Referências de estilo (exemplos)</span>
+      <h2 id="tit-galeria">Cortes reais,<br><b>acabamento limpo.</b></h2>
+      <div class="filtros" id="filtros-galeria" role="group" aria-label="Filtrar cortes por categoria"></div>
+      <div class="gal-grid" id="grid-galeria" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: PLANOS MENSAIS (PRETO) -->
+  <section class="sec-preto" id="planos" aria-labelledby="tit-planos">
+    <div class="wrap">
+      <span class="kicker">Assinatura mensal (planos de exemplo)</span>
+      <h2 id="tit-planos">Cabelo em dia<br><b>o mês inteiro.</b></h2>
+      <p class="sub-sec">Valor fixo no mês, sem surpresa no balcão e prioridade nos horários de sexta e sábado.</p>
+      <div class="planos-grid" id="grid-planos"></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 6: AVALIAÇÕES COM NOTA GRANDE (OSSO / NOTURNO) -->
+  <section class="sec-osso" id="avaliacoes" aria-labelledby="tit-avaliacoes">
+    <div class="wrap">
+      <div class="aval-topo">
+        <div>
+          <span class="kicker">Quem já sentou na cadeira</span>
+          <h2 id="tit-avaliacoes">Nota alta não vem<br><b>por acaso.</b></h2>
+        </div>
+        <div class="nota-box" aria-label="Nota média 4,9 de 5 baseada em 148 avaliações de exemplo">
+          <div class="nota-num" id="nota-geral">4,9</div>
+          <div class="nota-meta">
+            <div class="estrelas" aria-hidden="true">★★★★★</div>
+            <b id="total-aval">148 avaliações</b>
+            <span>Dados ilustrativos de exemplo</span>
+          </div>
+        </div>
+      </div>
+      <div class="aval-grid" id="grid-avaliacoes"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SEÇÃO 7: RODAPÉ (PRETO) -->
+<footer class="rod" id="contato">
+  <div class="rod-inner">
+    <p class="gr">A cadeira está livre.<b>Agende o seu horário.</b></p>
+    <button type="button" class="pill" data-abrir>Agendar horário</button>
+    <div class="info">
+      <div><b>Endereço (exemplo)</b><br><span id="txt-end">Rua Exemplo, 123 — Rio de Janeiro</span></div>
+      <div><b>Horários</b><br><span id="txt-hor">Segunda a sábado, das 9h às 20h</span></div>
+      <div><b>Contato (exemplo)</b><br><a id="zap" href="#" target="_blank" rel="noopener">WhatsApp</a> e <a id="ig" href="#" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <p class="nota-exemplo">Nota: endereço, telefone, barbeiros, planos e avaliações exibidos nesta página são exemplos prontos para personalização.</p>
+  </div>
+</footer>
+
+<!-- MODAL DE AGENDAMENTO -->
+<dialog id="ag" aria-labelledby="t">
+  <div class="ag-topo">
+    <p class="st" id="st" aria-live="polite"></p>
+    <button type="button" class="fechar-x" id="fechar-x" aria-label="Fechar janela de agendamento">✕</button>
+  </div>
+
+  <!-- Passo 1: Serviço e Barbeiro -->
+  <div data-p="1">
+    <h3 id="t" tabindex="-1">Escolha o serviço</h3>
+    <div id="ps" role="group" aria-label="Lista de serviços"></div>
+    <span class="ag-sublabel" id="lbl-barb">Profissional de preferência</span>
+    <div class="barb-pills" id="bs" role="group" aria-labelledby="lbl-barb"></div>
+  </div>
+
+  <!-- Passo 2: Dia e Horário -->
+  <div data-p="2">
+    <h3 id="t2" tabindex="-1">Escolha o dia e o horário</h3>
+    <div class="dias" id="dias" role="group" aria-label="Dias disponíveis"></div>
+    <div class="grade" id="horas" role="group" aria-label="Horários disponíveis" aria-live="polite"></div>
+  </div>
+
+  <!-- Passo 3: Dados do cliente -->
+  <div data-p="3">
+    <h3 id="t3" tabindex="-1">Seus dados</h3>
+    <p id="resumo"></p>
+    <div class="campo">
+      <label for="nome">Seu nome *</label>
+      <input id="nome" type="text" placeholder="Ex.: Lucas Almeida" autocomplete="name" required aria-describedby="erro">
+    </div>
+    <div class="campo">
+      <label for="obs">Observação (opcional)</label>
+      <input id="obs" type="text" placeholder="Ex.: Degradê baixo, barba alinhada">
+    </div>
+    <p id="erro" role="alert" hidden>Digite seu nome (mínimo 2 letras) para continuar.</p>
+  </div>
+
+  <!-- Passo 4: Confirmação WhatsApp -->
+  <div data-p="4">
+    <h3 id="t4" tabindex="-1">Quase lá</h3>
+    <p>Abrimos a conversa no WhatsApp com os dados do seu horário. Basta enviar a mensagem para a barbearia confirmar.</p>
+  </div>
+
+  <div class="acoes">
+    <button type="button" class="pill ghost" id="voltar">Voltar</button>
+    <div class="acoes-dir">
+      <button type="button" class="pill" id="seguir">Continuar</button>
+      <button type="button" class="pill ghost" id="fechar">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ===== CONFIGURE AQUI ===== */
+const CFG = {
+  whats: "5521900000000", // Número de exemplo (DDI + DDD + número)
+  insta: "https://instagram.com/seuinstagram",
+  endereco: "Rua Exemplo, 123 — Rio de Janeiro",
+  horarioTexto: "Segunda a sábado, das 9h às 20h",
+  abre: 9,
+  fecha: 20,
+  passo: 30,
+  dias: 7,
+  notaMedia: "4,9",
+  totalAvaliacoes: "148 avaliações",
+  musica: "musica-fundo.mp3", // Caminho do arquivo de áudio (ex.: .mp3, .mp4, .ogg)
+  volumeMusica: 0.35
+};
+
+// Serviços: [nome, descrição, minutos, preço em R$]
+const SERV = [
+  ["Corte degradê", "Máquina e tesoura, acabamento na navalha", 45, 55],
+  ["Corte na tesoura", "Do começo ao fim na tesoura, com lavagem", 60, 70],
+  ["Pezinho e acabamento", "Retoque rápido entre um corte e outro", 15, 25],
+  ["Barba modelada", "Contorno na navalha e hidratação", 30, 45],
+  ["Corte e barba", "O combo completo, com toalha quente", 75, 90],
+  ["Barba na toalha quente", "Ritual clássico de navalha, sem pressa", 40, 55]
+];
+
+// Barbeiros (dados de exemplo)
+const BARBEIROS = [
+  {
+    id: "rafael",
+    iniciais: "RM",
+    foto: "rm.png",
+    nome: "Rafael Mendes (Exemplo)",
+    cargo: "Mestre barbeiro · 11 anos de bancada",
+    bio: "Especialista em cortes clássicos na tesoura, visagismo e barba tradicional com toalha quente e óleos essenciais.",
+    especialidades: ["Corte na tesoura", "Barba na toalha quente", "Visagismo"],
+    dias: "Terça a sábado"
+  },
+  {
+    id: "caio",
+    iniciais: "CS",
+    foto: "cs.png",
+    nome: "Caio Santana (Exemplo)",
+    cargo: "Especialista em fade · 7 anos de bancada",
+    bio: "Referência em degradê navalhado, transição limpa em cabelos crespos e ondulados e acabamento geométrico.",
+    especialidades: ["Corte degradê", "Navalhado", "Freestyle discreto"],
+    dias: "Segunda a sábado"
+  },
+  {
+    id: "bruno",
+    iniciais: "BL",
+    foto: "bl.png",
+    nome: "Bruno Lacerda (Exemplo)",
+    cargo: "Barbeiro sênior · 9 anos de bancada",
+    bio: "Foco em cortes executivos de baixa manutenção e alinhamento de barba para quem precisa de precisão e pontualidade.",
+    especialidades: ["Corte executivo", "Corte e barba", "Pezinho"],
+    dias: "Quarta a sábado"
+  }
+];
+
+// Galeria de cortes (dados de exemplo — preencha 'foto' com URL real quando quiser substituir a arte)
+const GALERIA = [
+  {
+    titulo: "Mid Fade Navalhado",
+    categoria: "Degradê",
+    detalhe: "45 min · Acabamento na navalha",
+    servicoIdx: 0,
+    foto: "",
+    estiloArte: "fade"
+  },
+  {
+    titulo: "Clássico na Tesoura",
+    categoria: "Tesoura",
+    detalhe: "60 min · Textura natural e lavagem",
+    servicoIdx: 1,
+    foto: "",
+    estiloArte: "tesoura"
+  },
+  {
+    titulo: "Barba Lenñador Alinhada",
+    categoria: "Barba",
+    detalhe: "40 min · Toalha quente e bálsamo",
+    servicoIdx: 5,
+    foto: "",
+    estiloArte: "barba"
+  },
+  {
+    titulo: "Taper Fade Discreto",
+    categoria: "Degradê",
+    detalhe: "45 min · Contorno limpo nas têmporas",
+    servicoIdx: 0,
+    foto: "",
+    estiloArte: "taper"
+  },
+  {
+    titulo: "Crop Texturizado",
+    categoria: "Tesoura",
+    detalhe: "60 min · Topo desconectado na tesoura",
+    servicoIdx: 1,
+    foto: "",
+    estiloArte: "crop"
+  },
+  {
+    titulo: "Combo Executivo Completo",
+    categoria: "Barba",
+    detalhe: "75 min · Corte + barba na toalha quente",
+    servicoIdx: 4,
+    foto: "",
+    estiloArte: "combo"
+  }
+];
+
+// Planos mensais (dados de exemplo)
+const PLANOS = [
+  {
+    nome: "Clube Corte (Exemplo)",
+    preco: 169,
+    destaque: false,
+    descricao: "Para manter o corte sempre alinhado durante todo o mês.",
+    beneficios: [
+      "Até 4 cortes por mês (1 por semana)",
+      "Pezinho ilimitado entre os cortes",
+      "Prioridade no agendamento de sexta e sábado"
+    ]
+  },
+  {
+    nome: "Clube Nobre Total (Exemplo)",
+    preco: 259,
+    destaque: true,
+    descricao: "O plano mais escolhido: cabelo e barba impecáveis toda semana.",
+    beneficios: [
+      "Até 4 cortes + 4 barbas por mês",
+      "Ritual de toalha quente incluso em todas as visitas",
+      "10% de desconto em pomadas e óleos na bancada"
+    ]
+  },
+  {
+    nome: "Clube Barba (Exemplo)",
+    preco: 139,
+    destaque: false,
+    descricao: "Contorno, hidratação e navalha semanal sem pesar no bolso.",
+    beneficios: [
+      "Até 4 barbas modeladas por mês",
+      "Hidratação profunda com óleo de cedro",
+      "Remarcação flexível pelo WhatsApp"
+    ]
+  }
+];
+
+// Avaliações (dados de exemplo)
+const AVALIACOES = [
+  {
+    autor: "Marcelo T. (Exemplo)",
+    servico: "Corte e barba",
+    texto: "Pontualidade absurda. Entrei no horário marcado, tomei um café e saí com o melhor degradê que já fiz."
+  },
+  {
+    autor: "Henrique V. (Exemplo)",
+    servico: "Corte na tesoura",
+    texto: "Ambiente silencioso, sem aquela correria de salão cheio. O corte na tesoura dura semanas com caimento perfeito."
+  },
+  {
+    autor: "Diego R. (Exemplo)",
+    servico: "Barba na toalha quente",
+    texto: "A toalha quente com navalha virou meu compromisso fixo de sexta-feira. Atendimento direto e sem enrolação."
+  }
+];
+/* ========================== */
+
+const $ = (q, e = document) => e.querySelector(q);
+const $$ = (q, e = document) => [...e.querySelectorAll(q)];
+const brl = n => "R$ " + n;
+
+/* ---- Controle de Modo Claro / Noturno (inicia no modo claro) ---- */
+const btnTema = $("#btn-tema");
+const txtTema = $("#txt-tema");
+const icoTema = $("#ico-tema");
+
+function atualizarBotaoTema(noturno) {
+  btnTema.setAttribute("aria-pressed", String(noturno));
+  btnTema.setAttribute("aria-label", noturno ? "Ativar modo claro" : "Ativar modo noturno");
+  txtTema.textContent = noturno ? "Claro" : "Noturno";
+  icoTema.innerHTML = noturno
+    ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
+    : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+}
+
+btnTema.addEventListener("click", () => {
+  const noturno = document.documentElement.classList.toggle("modo-noturno");
+  atualizarBotaoTema(noturno);
+});
+
+/* ---- Controle de Música de Fundo (1 clique desliga, outro clique liga) ---- */
+const audioEl = $("#bg-music");
+const btnMusica = $("#btn-musica");
+const txtMusica = $("#txt-musica");
+const icoMusica = $("#ico-musica");
+let musicaAtiva = true;
+let audioExternoDisponivel = Boolean(CFG.musica);
+let synthCtx = null;
+let synthTimer = null;
+let synthGain = null;
+
+if (CFG.musica) {
+  audioEl.src = CFG.musica;
+  audioEl.volume = CFG.volumeMusica;
+  audioEl.addEventListener("error", () => {
+    audioExternoDisponivel = false;
+  });
+}
+
+function iniciarSynthAmbiente() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!synthCtx) synthCtx = new AudioCtx();
+  if (synthCtx.state === "suspended") synthCtx.resume();
+  if (synthTimer) return;
+
+  synthGain = synthCtx.createGain();
+  synthGain.gain.setValueAtTime(0.06, synthCtx.currentTime);
+  synthGain.connect(synthCtx.destination);
+
+  const acordes = [
+    [220.0, 261.63, 329.63, 392.0], // Am7
+    [174.61, 220.0, 261.63, 329.63], // Fmaj7
+    [146.83, 174.61, 220.0, 261.63], // Dm7
+    [164.81, 196.0, 246.94, 293.66]  // Em7
+  ];
+  let passoAcorde = 0;
+
+  const tocarAcorde = () => {
+    if (!musicaAtiva || !synthCtx || !synthGain) return;
+    const agora = synthCtx.currentTime;
+    const notas = acordes[passoAcorde % acordes.length];
+    passoAcorde++;
+    notas.forEach(freq => {
+      const osc = synthCtx.createOscillator();
+      const env = synthCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, agora);
+      env.gain.setValueAtTime(0.0001, agora);
+      env.gain.linearRampToValueAtTime(0.18, agora + 0.6);
+      env.gain.exponentialRampToValueAtTime(0.0001, agora + 3.4);
+      osc.connect(env);
+      env.connect(synthGain);
+      osc.start(agora);
+      osc.stop(agora + 3.5);
+    });
+  };
+
+  tocarAcorde();
+  synthTimer = setInterval(tocarAcorde, 3200);
+}
+
+function pararSynthAmbiente() {
+  if (synthTimer) {
+    clearInterval(synthTimer);
+    synthTimer = null;
+  }
+  if (synthCtx && synthCtx.state === "running") {
+    synthCtx.suspend();
+  }
+}
+
+function atualizarBotaoMusica() {
+  btnMusica.setAttribute("aria-pressed", String(musicaAtiva));
+  btnMusica.setAttribute("aria-label", musicaAtiva ? "Desativar música de fundo" : "Ativar música de fundo");
+  txtMusica.textContent = musicaAtiva ? "Som" : "Mudo";
+  icoMusica.innerHTML = musicaAtiva
+    ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`
+    : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
+}
+
+function tentarTocarMusica() {
+  if (!musicaAtiva) return;
+  if (audioExternoDisponivel && CFG.musica) {
+    audioEl.play().catch(() => {
+      if (!audioExternoDisponivel) iniciarSynthAmbiente();
+    });
+  } else {
+    iniciarSynthAmbiente();
+  }
+}
+
+btnMusica.addEventListener("click", e => {
+  e.stopPropagation();
+  musicaAtiva = !musicaAtiva;
+  atualizarBotaoMusica();
+  if (musicaAtiva) {
+    tentarTocarMusica();
+  } else {
+    audioEl.pause();
+    pararSynthAmbiente();
+  }
+});
+
+// Inicia a música na primeira interação do usuário caso o navegador bloqueie autoplay
+document.addEventListener("pointerdown", function aoPrimeiroToque(e) {
+  if (e.target.closest("#btn-musica")) return;
+  if (musicaAtiva) tentarTocarMusica();
+}, { once: true, passive: true });
+
+// Controle da intro animada antes de mostrar o site
+const introEl = $("#intro");
+const reduzMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let aoTerminarIntro = [];
+
+function finalizarIntro() {
+  if (!introEl || introEl.classList.contains("saindo")) return;
+  introEl.classList.add("saindo");
+  document.body.classList.remove("intro-ativa");
+  aoTerminarIntro.forEach(fn => fn());
+  aoTerminarIntro = [];
+  setTimeout(() => introEl.remove(), 550);
+}
+
+if (reduzMov) {
+  document.body.classList.remove("intro-ativa");
+  if (introEl) introEl.remove();
+} else if (introEl) {
+  $("#intro-pular").addEventListener("click", finalizarIntro);
+  setTimeout(finalizarIntro, 2450);
+}
+
+// Preenche links e informações institucionais
+$("#zap").href = "https://wa.me/" + CFG.whats;
+$("#ig").href = CFG.insta;
+$("#txt-end").textContent = CFG.endereco;
+$("#txt-hor").textContent = CFG.horarioTexto;
+$("#nota-geral").textContent = CFG.notaMedia;
+$("#total-aval").textContent = CFG.totalAvaliacoes;
+
+/* ---- 1. Renderização da lista de serviços ---- */
+$("#lista").innerHTML = SERV.map((s, i) => `
+  <li>
+    <button type="button" class="row" data-i="${i}" aria-label="Agendar ${s[0]}, ${s[2]} minutos, ${brl(s[3])}">
+      <span class="n" aria-hidden="true">#${String(i + 1).padStart(2, "0")}</span>
+      <span class="nm">
+        <b>${s[0]}</b>
+        <small>${s[1]}. ${s[2]} min.</small>
+      </span>
+      <span class="pr">${brl(s[3])}</span>
+    </button>
+  </li>
+`).join("");
+
+/* ---- 2. Renderização dos barbeiros (painéis expansíveis ao toque) ---- */
+$("#lista-barbeiros").innerHTML = BARBEIROS.map((b, idx) => `
+  <article class="barb-item">
+    <button type="button" class="barb-btn" aria-expanded="false" aria-controls="painel-barb-${idx}">
+      <span class="barb-ini" aria-hidden="true">${b.foto ? `<img src="${b.foto}" alt="Foto de ${b.nome}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${b.iniciais}'))">` : b.iniciais}</span>
+      <span class="barb-head">
+        <b>${b.nome}</b>
+        <span>${b.cargo} · ${b.dias}</span>
+      </span>
+      <span class="barb-ico" aria-hidden="true">+</span>
+    </button>
+    <div class="barb-painel" id="painel-barb-${idx}">
+      <div class="barb-inner">
+        <div class="barb-conteudo">
+          <div>
+            <p class="barb-bio">${b.bio}</p>
+            <div class="barb-tags">
+              ${b.especialidades.map(esp => `<span class="barb-tag">${esp}</span>`).join("")}
+            </div>
+          </div>
+          <button type="button" class="pill" data-agendar-barb="${b.id}">Agendar com ${b.nome.split(" ")[0]}</button>
+        </div>
+      </div>
+    </div>
+  </article>
+`).join("");
+
+$("#lista-barbeiros").addEventListener("click", e => {
+  const btnAg = e.target.closest("[data-agendar-barb]");
+  if (btnAg) {
+    abrir(null, btnAg.dataset.agendarBarb);
+    return;
+  }
+  const btn = e.target.closest(".barb-btn");
+  if (!btn) return;
+  const aberto = btn.getAttribute("aria-expanded") === "true";
+  $$(".barb-btn", $("#lista-barbeiros")).forEach(outro => {
+    outro.setAttribute("aria-expanded", "false");
+    $("#" + outro.getAttribute("aria-controls")).classList.remove("aberto");
+  });
+  if (!aberto) {
+    btn.setAttribute("aria-expanded", "true");
+    $("#" + btn.getAttribute("aria-controls")).classList.add("aberto");
+  }
+});
+
+/* ---- 3. Galeria de cortes com filtro ---- */
+function arteCorteSVG(tipo) {
+  const tracos = {
+    fade: `<circle cx="200" cy="145" r="76" fill="none" stroke="#ece9e3" stroke-width="2"/><path d="M124 145c18-52 134-52 152 0" fill="none" stroke="#8d8a84" stroke-width="6" stroke-dasharray="4 6"/><path d="M135 162c24-36 106-36 130 0" fill="none" stroke="#ece9e3" stroke-width="2" opacity=".6"/>`,
+    tesoura: `<line x1="130" y1="85" x2="270" y2="215" stroke="#ece9e3" stroke-width="2.5"/><line x1="270" y1="85" x2="130" y2="215" stroke="#8d8a84" stroke-width="2.5"/><circle cx="122" cy="78" r="16" fill="none" stroke="#ece9e3" stroke-width="2.5"/><circle cx="278" cy="78" r="16" fill="none" stroke="#8d8a84" stroke-width="2.5"/>`,
+    barba: `<path d="M135 110v45c0 42 30 72 65 72s65-30 65-72v-45" fill="none" stroke="#ece9e3" stroke-width="2.5"/><path d="M155 155c15 22 75 22 90 0" fill="none" stroke="#8d8a84" stroke-width="3"/>`,
+    taper: `<rect x="125" y="75" width="150" height="150" rx="75" fill="none" stroke="#8d8a84" stroke-width="2" stroke-dasharray="8 6"/><path d="M150 185l50-90 50 90" fill="none" stroke="#ece9e3" stroke-width="2.5"/>`,
+    crop: `<path d="M120 155c15-65 145-65 160 0" fill="none" stroke="#ece9e3" stroke-width="3"/><line x1="130" y1="155" x2="270" y2="155" stroke="#8d8a84" stroke-width="2" stroke-dasharray="6 6"/>`,
+    combo: `<circle cx="175" cy="150" r="54" fill="none" stroke="#ece9e3" stroke-width="2.5"/><circle cx="225" cy="150" r="54" fill="none" stroke="#8d8a84" stroke-width="2.5"/>`
+  };
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração geométrica do corte">${tracos[tipo] || tracos.fade}</svg>`;
+}
+
+const categoriasGaleria = ["Todos", ...new Set(GALERIA.map(g => g.categoria))];
+let filtroAtivo = "Todos";
+
+function renderizarGaleria() {
+  $("#filtros-galeria").innerHTML = categoriasGaleria.map(cat => `
+    <button type="button" class="filtro-btn" data-cat="${cat}" aria-pressed="${filtroAtivo === cat}">${cat}</button>
+  `).join("");
+
+  const itens = filtroAtivo === "Todos" ? GALERIA : GALERIA.filter(g => g.categoria === filtroAtivo);
+  $("#grid-galeria").innerHTML = itens.map(item => `
+    <article class="corte-card">
+      <div class="corte-arte">
+        <span class="corte-selo">${item.categoria} · Exemplo</span>
+        ${item.foto ? `<img src="${item.foto}" alt="${item.titulo}" loading="lazy">` : arteCorteSVG(item.estiloArte)}
+      </div>
+      <div class="corte-corpo">
+        <div>
+          <h3>${item.titulo}</h3>
+          <p>${item.detalhe}</p>
+        </div>
+        <div class="corte-rodape">
+          <span>${SERV[item.servicoIdx] ? brl(SERV[item.servicoIdx][3]) : ""}</span>
+          <button type="button" class="link-acao" data-agendar-serv="${item.servicoIdx}">Agendar estilo</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+renderizarGaleria();
+
+$("#filtros-galeria").addEventListener("click", e => {
+  const btn = e.target.closest(".filtro-btn");
+  if (!btn) return;
+  filtroAtivo = btn.dataset.cat;
+  renderizarGaleria();
+});
+
+$("#grid-galeria").addEventListener("click", e => {
+  const btn = e.target.closest("[data-agendar-serv]");
+  if (!btn) return;
+  abrir(+btn.dataset.agendarServ);
+});
+
+/* ---- 4. Planos mensais ---- */
+$("#grid-planos").innerHTML = PLANOS.map((p, idx) => `
+  <article class="plano-card ${p.destaque ? "destaque" : ""}">
+    <div>
+      <div class="plano-topo">
+        <h3 class="plano-nome">${p.nome}</h3>
+        ${p.destaque ? `<span class="plano-badge">Mais escolhido</span>` : ""}
+      </div>
+      <div class="plano-preco">${brl(p.preco)} <small>/mês</small></div>
+      <p class="plano-desc">${p.descricao}</p>
+      <ul class="plano-benef">
+        ${p.beneficios.map(b => `<li>${b}</li>`).join("")}
+      </ul>
+    </div>
+    <button type="button" class="pill ${p.destaque ? "" : "ghost"}" data-plano="${idx}">Quero este plano</button>
+  </article>
+`).join("");
+
+$("#grid-planos").addEventListener("click", e => {
+  const btn = e.target.closest("[data-plano]");
+  if (!btn) return;
+  const p = PLANOS[+btn.dataset.plano];
+  const msg = `Olá! Tenho interesse no plano mensal "${p.nome}" (${brl(p.preco)}/mês). Como funciona a assinatura?`;
+  window.open(`https://wa.me/${CFG.whats}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+/* ---- 5. Avaliações ---- */
+$("#grid-avaliacoes").innerHTML = AVALIACOES.map(av => `
+  <article class="aval-card">
+    <div>
+      <div class="estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+      <p class="aval-texto">“${av.texto}”</p>
+    </div>
+    <div class="aval-autor">
+      <b>${av.autor}</b>
+      <span>${av.servico}</span>
+    </div>
+  </article>
+`).join("");
+
+/* ---- 6. Agendamento (validação, teclado, foco e envio por WhatsApp) ---- */
+const dlg = $("#ag");
+let passo = 1;
+let sel = { s: null, b: "qualquer", d: null, h: null };
+let ultimoFoco = null;
+
+function buscarHorarios(dataISO, duracaoMin, barbeiroId) {
+  const agora = new Date();
+  const disponiveis = [];
+  for (let m = CFG.abre * 60; m + duracaoMin <= CFG.fecha * 60; m += CFG.passo) {
+    const slot = new Date(dataISO);
+    slot.setHours(0, m, 0, 0);
+    if (slot > agora) {
+      const hh = String(Math.floor(m / 60)).padStart(2, "0");
+      const mm = String(m % 60).padStart(2, "0");
+      disponiveis.push(`${hh}:${mm}`);
+    }
+  }
+  return disponiveis;
+}
+
+function abrir(servicoIdx = null, barbeiroId = null) {
+  ultimoFoco = document.activeElement;
+  sel = {
+    s: servicoIdx ?? null,
+    b: barbeiroId ?? "qualquer",
+    d: null,
+    h: null
+  };
+  passo = servicoIdx == null ? 1 : 2;
+  $("#erro").hidden = true;
+  $("#nome").removeAttribute("aria-invalid");
+  desenhar();
+  if (!dlg.open) dlg.showModal();
+  focarPassoAtual();
+}
+
+function focarPassoAtual() {
+  const tituloPasso = $(`[data-p="${passo}"] h3`, dlg);
+  if (tituloPasso) tituloPasso.focus();
+}
+
+function nomeBarbeiroSelecionado() {
+  if (!sel.b || sel.b === "qualquer") return "Sem preferência";
+  const b = BARBEIROS.find(item => item.id === sel.b);
+  return b ? b.nome : "Sem preferência";
+}
+
+function desenhar() {
+  $$("[data-p]", dlg).forEach(p => { p.hidden = +p.dataset.p !== passo; });
+  $("#st").textContent = passo === 4 ? "Pedido pronto" : `Passo ${passo} de 3`;
+  $("#voltar").hidden = passo === 1 || passo === 4;
+  $("#seguir").hidden = passo === 4;
+  $("#seguir").textContent = passo === 3 ? "Confirmar no WhatsApp" : "Continuar";
+
+  if (passo === 1) {
+    $("#ps").innerHTML = SERV.map((s, i) => `
+      <button type="button" class="opt" data-s="${i}" aria-pressed="${sel.s === i}">
+        <span>${s[0]} <small>(${s[2]} min)</small></span>
+        <b>${brl(s[3])}</b>
+      </button>
+    `).join("");
+
+    const opcoesBarb = [{ id: "qualquer", nome: "Sem preferência" }, ...BARBEIROS.map(b => ({ id: b.id, nome: b.nome.split(" (")[0] }))];
+    $("#bs").innerHTML = opcoesBarb.map(b => `
+      <button type="button" class="opt" data-b="${b.id}" aria-pressed="${sel.b === b.id}">${b.nome}</button>
+    `).join("");
+
+    $("#seguir").disabled = sel.s === null;
+  }
+
+  if (passo === 2) {
+    renderizarDias();
+    renderizarHoras();
+    $("#seguir").disabled = !(sel.d && sel.h);
+  }
+
+  if (passo === 3) {
+    const s = SERV[sel.s];
+    $("#resumo").textContent = `${s[0]} com ${nomeBarbeiroSelecionado()}, ${dataLonga()} às ${sel.h}. Total: ${brl(s[3])}.`;
+    $("#seguir").disabled = false;
+  }
+}
+
+const dataLonga = () => new Date(sel.d).toLocaleDateString("pt-BR", {
+  weekday: "long",
+  day: "numeric",
+  month: "long"
+});
+
+function renderizarDias() {
+  const d = new Date();
+  const out = [];
+  d.setHours(0, 0, 0, 0);
+  while (out.length < CFG.dias) {
+    if (d.getDay() !== 0) out.push(d.toISOString());
+    d.setDate(d.getDate() + 1);
+  }
+  sel.d ??= out[0];
+  $("#dias").innerHTML = out.map(iso => {
+    const x = new Date(iso);
+    const diaSem = x.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+    return `
+      <button type="button" class="opt" data-d="${iso}" aria-pressed="${sel.d === iso}" aria-label="${x.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}">
+        <small>${diaSem}</small>
+        <b>${x.getDate()}</b>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderizarHoras() {
+  const dur = SERV[sel.s][2];
+  const hs = buscarHorarios(sel.d, dur, sel.b);
+  $("#horas").innerHTML = hs.length
+    ? hs.map(h => `<button type="button" class="opt" data-h="${h}" aria-pressed="${sel.h === h}">${h}</button>`).join("")
+    : "<p>Sem horários disponíveis neste dia. Escolha outra data.</p>";
+}
+
+function avancar() {
+  if (passo === 1 && sel.s === null) return;
+  if (passo === 2 && !(sel.d && sel.h)) return;
+  if (passo < 3) {
+    passo++;
+    desenhar();
+    focarPassoAtual();
+    return;
+  }
+
+  const inputNome = $("#nome");
+  const nome = inputNome.value.trim();
+  const obs = $("#obs").value.trim();
+
+  if (nome.length < 2) {
+    $("#erro").hidden = false;
+    inputNome.setAttribute("aria-invalid", "true");
+    inputNome.focus();
+    return;
+  }
+
+  $("#erro").hidden = true;
+  inputNome.removeAttribute("aria-invalid");
+
+  const s = SERV[sel.s];
+  const profTxt = sel.b && sel.b !== "qualquer" ? ` com ${nomeBarbeiroSelecionado()}` : "";
+  const obsTxt = obs ? ` Obs.: ${obs}.` : "";
+  const msg = `Olá! Sou ${nome}. Quero agendar ${s[0]}${profTxt} (${s[2]} min, ${brl(s[3])}) em ${dataLonga()}, às ${sel.h}.${obsTxt}`;
+
+  window.open(`https://wa.me/${CFG.whats}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  passo = 4;
+  desenhar();
+  focarPassoAtual();
+}
+
+$("#nome").addEventListener("input", () => {
+  if ($("#nome").value.trim().length >= 2) {
+    $("#erro").hidden = true;
+    $("#nome").removeAttribute("aria-invalid");
+  }
+});
+
+dlg.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName === "INPUT") {
+    e.preventDefault();
+    avancar();
+    return;
+  }
+  if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && e.target.classList.contains("opt")) {
+    const grupo = e.target.parentElement;
+    const botoes = $$(".opt", grupo);
+    const idx = botoes.indexOf(e.target);
+    if (idx > -1) {
+      e.preventDefault();
+      const prox = e.key === "ArrowRight" ? (idx + 1) % botoes.length : (idx - 1 + botoes.length) % botoes.length;
+      botoes[prox].focus();
+    }
+  }
+});
+
+dlg.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.s != null) {
+    sel.s = +b.dataset.s;
+    sel.d = null;
+    sel.h = null;
+    passo = 2;
+    desenhar();
+    focarPassoAtual();
+  } else if (b.dataset.b) {
+    sel.b = b.dataset.b;
+    desenhar();
+  } else if (b.dataset.d) {
+    sel.d = b.dataset.d;
+    sel.h = null;
+    desenhar();
+  } else if (b.dataset.h) {
+    sel.h = b.dataset.h;
+    desenhar();
+  } else if (b.id === "voltar") {
+    passo--;
+    desenhar();
+    focarPassoAtual();
+  } else if (b.id === "seguir") {
+    avancar();
+  } else if (b.id === "fechar" || b.id === "fechar-x") {
+    dlg.close();
+  }
+});
+
+dlg.addEventListener("close", () => {
+  if (ultimoFoco && typeof ultimoFoco.focus === "function") ultimoFoco.focus();
+});
+
+$$("[data-abrir]").forEach(b => b.addEventListener("click", () => abrir()));
+$("#lista").addEventListener("click", e => {
+  const b = e.target.closest(".row");
+  if (b) abrir(+b.dataset.i);
+});
+
+/* ---- 7. Hero: cadeira 3D + luz que segue o cursor (com fallback CSS) ---- */
+(function () {
+  const hero = $(".hero");
+  const cv = $("#cena");
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toque = matchMedia("(hover: none)").matches;
+
+  function iniciarEntradaHero(S) {
+    if (!window.gsap || reduz) return;
+    if (S) {
+      S.spin = -2.6;
+      S.luz = 0;
+    }
+    const rodar = () => {
+      const tl = gsap.timeline({ delay: .1 });
+      tl.from(".mark i", { yPercent: 105, duration: 1.2, stagger: .14, ease: "expo.out" }, 0);
+      if (S) {
+        tl.to(S, { spin: 0, duration: 2.2, ease: "power3.out" }, 0)
+          .to(S, { luz: 1, duration: 1.8, ease: "power2.inOut" }, .4);
+      }
+      tl.from(".txt", { opacity: 0, y: 20, duration: 1, ease: "power2.out" }, S ? 1.1 : .6);
+    };
+
+    if (introEl && !introEl.classList.contains("saindo") && document.body.contains(introEl)) {
+      aoTerminarIntro.push(rodar);
+    } else {
+      rodar();
+    }
+  }
+
+  function ativarFallbackCSS() {
+    hero.classList.add("sem-webgl");
+    let W = hero.clientWidth || innerWidth;
+    let H = hero.clientHeight || innerHeight;
+    let mx = 0, my = .15, sx = 0, sy = .15, vis = true;
+
+    addEventListener("resize", () => { W = hero.clientWidth; H = hero.clientHeight; }, { passive: true });
+    addEventListener("pointermove", e => {
+      mx = e.clientX / innerWidth * 2 - 1;
+      my = 1 - e.clientY / innerHeight * 2;
+    }, { passive: true });
+
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(hero);
+
+    (function loopCSS(t) {
+      requestAnimationFrame(loopCSS);
+      if (!vis) return;
+      if (toque && !reduz) {
+        mx = Math.sin(t / 1700) * .8;
+        my = Math.cos(t / 2300) * .4;
+      }
+      sx += (mx - sx) * .07;
+      sy += (my - sy) * .07;
+      hero.style.setProperty("--x", (sx + 1) / 2 * W + "px");
+      hero.style.setProperty("--y", (1 - sy) / 2 * H + "px");
+    })(0);
+
+    iniciarEntradaHero(null);
+  }
+
+  if (!window.THREE) {
+    ativarFallbackCSS();
+    return;
+  }
+
+  let R;
+  try {
+    R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch (e) {
+    ativarFallbackCSS();
+    return;
+  }
+
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  R.outputEncoding = THREE.sRGBEncoding;
+  R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(28, 1, .1, 60);
+
+  const pm = new THREE.PMREMGenerator(R);
+  const amb = new THREE.Scene();
+  amb.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x040404, side: THREE.BackSide })));
+  [[0, 10, 0, 10, .5, 10], [-10, 3, 3, .5, 6, 8], [10, 4, -3, .5, 7, 6]].forEach(([x, y, z, w, h, d]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    m.position.set(x, y, z);
+    amb.add(m);
+  });
+  scene.environment = pm.fromScene(amb).texture;
+
+  function rbox(w, h, d, r, mat, b = .02) {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y);
+    s.lineTo(x + w - r, y);
+    s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h);
+    s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r);
+    s.quadraticCurveTo(x, y, x + r, y);
+    const dp = d - b * 2;
+    const g = new THREE.ExtrudeGeometry(s, { depth: dp, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 10 });
+    g.translate(0, 0, -dp / 2);
+    return new THREE.Mesh(g, mat);
+  }
+
+  function tufo() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d");
+    x.fillStyle = "#888";
+    x.fillRect(0, 0, 128, 128);
+    x.globalCompositeOperation = "darken";
+    [[0, 0], [64, 64], [128, 0], [0, 128], [128, 128]].forEach(([px, py]) => {
+      const g = x.createRadialGradient(px, py, 0, px, py, 36);
+      g.addColorStop(0, "#000");
+      g.addColorStop(1, "#888");
+      x.fillStyle = g;
+      x.fillRect(0, 0, 128, 128);
+    });
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(5, 5);
+    return t;
+  }
+
+  function sombraChao() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d");
+    const g = x.createRadialGradient(64, 64, 8, 64, 64, 62);
+    g.addColorStop(0, "rgba(0,0,0,0.85)");
+    g.addColorStop(0.55, "rgba(0,0,0,0.35)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = g;
+    x.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    const disco = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.3, 2.3),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+    );
+    disco.rotation.x = -Math.PI / 2;
+    disco.position.y = 0.004;
+    return disco;
+  }
+
+  const couro = new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: .42, metalness: 0, envMapIntensity: .6 });
+  const couroB = couro.clone();
+  couroB.bumpMap = tufo();
+  couroB.bumpScale = 4;
+  const cromo = new THREE.MeshStandardMaterial({ color: 0xe6e6e6, roughness: .14, metalness: 1, envMapIntensity: 2.4 });
+  const aco = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: .4, metalness: .9, envMapIntensity: 1.2 });
+
+  const cadeira = new THREE.Group();
+  const add = (m, x, y, z, rx = 0, rz = 0) => {
+    m.position.set(x, y, z);
+    m.rotation.x = rx;
+    m.rotation.z = rz;
+    cadeira.add(m);
+    return m;
+  };
+  const cil = (r1, r2, h, mat) => new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 40), mat);
+
+  cadeira.add(sombraChao());
+  add(cil(.66, .72, .08, aco), 0, .04, 0);
+  add(cil(.73, .73, .022, cromo), 0, .012, 0);
+  add(cil(.34, .5, .14, cromo), 0, .15, 0);
+  add(cil(.075, .095, .62, cromo), 0, .5, 0);
+  add(cil(.018, .018, .44, cromo), .26, .34, -.12, 0, -1.15);
+  add(rbox(.14, .06, .03, .012, aco, .005), .44, .42, -.12, -Math.PI / 2);
+  add(rbox(.9, .96, .22, .18, couro), 0, .86, .04, -Math.PI / 2);
+  add(rbox(.82, 1.1, .2, .2, couroB), 0, 1.46, -.5, -.16);
+  add(rbox(.46, .3, .17, .12, couro), 0, 2.18, -.6, -.16);
+
+  [-1, 1].forEach(s => {
+    add(cil(.032, .032, .26, cromo), s * .12, 2.02, -.56, -.16);
+    add(cil(.04, .04, .36, cromo), s * .52, .98, -.1);
+    add(rbox(.15, .74, .1, .06, couro), s * .52, 1.18, -.06, -Math.PI / 2);
+    add(cil(.03, .03, .66, cromo), s * .3, .5, .62, -.745);
+  });
+
+  add(cil(.026, .026, .74, cromo), 0, .46, .72, 0, Math.PI / 2);
+  add(rbox(.82, .46, .08, .12, aco), 0, .27, .95, -Math.PI / 2);
+
+  cadeira.position.y = -1.15;
+  scene.add(cadeira);
+
+  const spot = new THREE.SpotLight(0xfff4e6, 0, 0, .3, .9, 1);
+  spot.position.set(0, 4.5, 4);
+  scene.add(spot, spot.target);
+
+  const rim = new THREE.PointLight(0x9fb4ff, .9, 0, 1);
+  rim.position.set(-3.2, 1.2, -2.6);
+  scene.add(rim);
+
+  scene.add(new THREE.AmbientLight(0xffffff, .06));
+
+  let W = 1, H = 1;
+  function tam() {
+    W = hero.clientWidth;
+    H = hero.clientHeight;
+    R.setSize(W, H, false);
+    cam.aspect = W / H;
+    cam.position.set(0, .5, W / H < .8 ? 9 : 6.8);
+    cam.lookAt(0, -.05, 0);
+    cam.updateProjectionMatrix();
+  }
+  addEventListener("resize", tam, { passive: true });
+  tam();
+
+  let mx = 0, my = .15, sx = 0, sy = .15, vis = true;
+  const S = { spin: 0, luz: 1 };
+
+  addEventListener("pointermove", e => {
+    mx = e.clientX / innerWidth * 2 - 1;
+    my = 1 - e.clientY / innerHeight * 2;
+  }, { passive: true });
+
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(hero);
+
+  (function anima(t) {
+    requestAnimationFrame(anima);
+    if (!vis) return;
+    if (toque && !reduz) {
+      mx = Math.sin(t / 1700) * .8;
+      my = Math.cos(t / 2300) * .4;
+    }
+    sx += (mx - sx) * .07;
+    sy += (my - sy) * .07;
+    cadeira.rotation.y = S.spin - .5 + sx * .5;
+    spot.target.position.set(sx * 1.8, sy * 1.3, 0);
+    spot.intensity = S.luz * 3.2;
+    hero.style.setProperty("--x", (sx + 1) / 2 * W + "px");
+    hero.style.setProperty("--y", (1 - sy) / 2 * H + "px");
+    R.render(scene, cam);
+  })(0);
+
+  iniciarEntradaHero(S);
+
+  if (window.gsap && !reduz && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    $$("main section:not(.hero)").forEach(sec => {
+      gsap.from(sec.querySelector(".wrap"), {
+        opacity: 0,
+        y: 26,
+        duration: .8,
+        ease: "power2.out",
+        scrollTrigger: { trigger: sec, start: "top 84%", once: true }
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

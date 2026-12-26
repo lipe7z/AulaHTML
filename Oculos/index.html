@@ -1,0 +1,776 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Óticas Ello — Óculos</title><meta name="description" content="Óticas Ello: armações artesanais de acetato e metal com lentes polarizadas UV400.">
+<link rel="canonical" href="https://example.com/"><meta name="theme-color" content="#395d61">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23395d61'/%3E%3Cg fill='none' stroke='%23eef3f4' stroke-width='5' stroke-linejoin='miter' stroke-miterlimit='6'%3E%3Cpath d='M65 39L73 25H27L50 65L59 49'/%3E%3Cpath d='M32 45H27L50 84L73 45H44'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Óticas Ello — Óculos"><meta property="og:description" content="Óticas Ello: armações artesanais de acetato e metal com lentes polarizadas UV400."><meta property="og:type" content="website"><meta property="og:image" content="https://example.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><style>
+:root{--bg:#395d61;--bg2:#2d4c50;--ink:#f2f5f5;--muted:#c7d5d7;--u:min(1vw,1.8vh);--accent:#d6e1e3;--olive:#567e82;--soft:rgba(255,255,255,.12);--glass:rgba(38,63,67,.58);--glass-solid:rgba(43,72,76,.94);--line:rgba(255,255,255,.22);--silver:linear-gradient(135deg,#c3cdd0 0%,#fff 28%,#a2b3b8 56%,#f2f6f7 84%,#b8c4c8 100%);--e:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-color:var(--bg);background-image:radial-gradient(ellipse 75% 60% at 50% 34%,rgba(196,216,218,.16),transparent 68%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23e8f1f2' stroke-opacity='.055' stroke-width='5' stroke-linejoin='miter' stroke-miterlimit='6'%3E%3Cg transform='translate(24 10) rotate(-14 60 70) scale(1.65)'%3E%3Cpath d='M65 39L73 25H27L50 65L59 49'/%3E%3Cpath d='M32 45H27L50 84L73 45H44'/%3E%3C/g%3E%3Cg transform='translate(225 185) rotate(18 60 70) scale(1.4)'%3E%3Cpath d='M65 39L73 25H27L50 65L59 49'/%3E%3Cpath d='M32 45H27L50 84L73 45H44'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat,repeat;background-size:100% 100%,360px 360px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.04;z-index:9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#app{position:relative;height:100vh;height:100svh;min-height:520px;container-type:size;overflow:hidden}
+#app>*{--u:min(1cqw,1.8cqh)}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:fixed;inset:calc(12px + env(safe-area-inset-top)) 16px auto;max-width:1160px;margin-inline:auto;display:flex;justify-content:center;align-items:center;height:60px;border-radius:999px;background:var(--glass-solid);border:1px solid var(--line);box-shadow:0 12px 36px rgba(13,27,29,.28),inset 0 1px 0 rgba(255,255,255,.26);z-index:40}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%)}}
+nav{position:absolute;inset:0;display:grid;grid-template-columns:1fr 200px 1fr;gap:0}
+nav div{display:flex;gap:6px;align-items:center}nav div:first-child{justify-content:end}nav div:last-child{grid-column:3}
+nav a,nav button{font:500 11.5px/1 Jost,sans-serif;letter-spacing:.12em;min-width:44px;min-height:40px;padding:0 13px;border-radius:999px;display:grid;place-items:center;white-space:nowrap;color:#eaf0f0;transition:background .25s,color .25s}
+nav a:hover,nav button:hover{background:rgba(255,255,255,.14);color:#fff}
+.logo{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;transition:opacity .25s}
+.logo:hover{opacity:.88}
+.logo .emblem{width:28px;height:34px;flex:none}
+.logo .wm{width:96px;height:38px;flex:none}
+.tools{position:absolute;right:10px;display:flex;gap:0;align-items:center;font-size:max(11px,calc(var(--u)*.9))}
+.tools button{min-width:44px;height:44px;border-radius:999px;display:grid;place-items:center;color:#f2f5f5;transition:background .25s}
+.tools button:hover{background:rgba(255,255,255,.14)}
+svg.i{width:max(16px,calc(var(--u)*1.25));fill:none;stroke:currentColor;stroke-width:1.8}
+#bag{position:relative;display:flex}
+#count{position:absolute;right:-9px;bottom:-7px;height:16px;min-width:16px;border-radius:9px;background:#f2f5f5;color:#223e41;font:600 10.5px/16px Jost;text-align:center}
+#count:empty{display:none}
+.burger{display:none;position:absolute;left:8px;width:44px;height:44px;border-radius:999px;font-size:22px;color:#f2f5f5;z-index:1;transition:background .25s}
+.burger:hover{background:rgba(255,255,255,.14)}
+.views{position:absolute;right:max(24px,4cqw);top:max(96px,14cqh);display:flex;gap:5px;z-index:5}
+.views button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);color:#e9f0f0;display:grid;place-items:center;font-size:12px;transition:background .25s,color .25s,border-color .25s}
+.views button:hover{background:rgba(255,255,255,.14)}
+.views [aria-pressed=true]{background:var(--silver);color:#20393c;border-color:transparent;box-shadow:0 4px 14px rgba(10,24,26,.24)}
+.cats{position:absolute;left:max(20px,3.2cqw);top:max(96px,20cqh);width:178px;padding:14px 10px;display:flex;flex-direction:column;gap:2px;border-radius:20px;background:var(--glass-solid);border:1px solid var(--line);box-shadow:0 14px 38px rgba(12,26,28,.24),inset 0 1px 0 rgba(255,255,255,.22);z-index:5}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cats{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%)}}
+.cats .cl{font:500 9.5px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#bdd0d2;padding:4px 10px 6px}
+.cats .sep{height:1px;background:rgba(255,255,255,.14);margin:6px 10px}
+.cats button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:36px;padding:0 11px;border-radius:11px;font:400 13.5px/1 Jost,sans-serif;letter-spacing:.02em;color:#e5eeee;transition:background .22s var(--e),color .22s var(--e),transform .22s var(--e)}
+.cats button .nm{display:flex;align-items:center;gap:8px}
+.cats button .nm::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.4;transition:opacity .22s,transform .22s,background .22s}
+.cats button .ct{font:400 11px/1 Jost,sans-serif;font-variant-numeric:tabular-nums;color:#b7c9cb;transition:color .22s}
+.cats button:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateX(2px)}
+.cats button:hover .nm::before{opacity:.9}
+.cats button[aria-pressed=true]{background:var(--silver);color:#1f383b;font-weight:500;box-shadow:0 4px 14px rgba(10,24,26,.22)}
+.cats button[aria-pressed=true]:hover{transform:none}
+.cats button[aria-pressed=true] .nm::before{background:#2d4f53;opacity:1;transform:scale(1.15)}
+.cats button[aria-pressed=true] .ct{color:#35595e}
+#stage{position:absolute;inset:0;pointer-events:none}
+.g{position:absolute;left:50%;top:40%;width:calc(var(--u)*31);pointer-events:auto;cursor:pointer;touch-action:pan-y pinch-zoom;opacity:var(--o);filter:blur(var(--b)) saturate(var(--sat));transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(var(--s));transition:transform .6s var(--io),opacity .5s,filter .5s}
+.g:not(.act):hover{--b:.5px!important;--sat:1!important}
+.g img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;opacity:0;scale:1.08;filter:drop-shadow(0 20px 26px rgba(12,26,28,.36));transition:.3s;user-select:none;-webkit-user-drag:none}
+.in .g img{opacity:1;scale:1;transition:opacity .7s .35s,scale 1s var(--e) .35s}
+.shadow{position:absolute;pointer-events:none;border-radius:50%;left:44cqw;top:65cqh;width:12cqw;height:1.5cqh;background:rgba(10,24,26,.36);filter:blur(8px)}
+.grid-on .shadow{opacity:0!important;transition:opacity .3s}
+.speck{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 66% 89%,rgba(255,255,255,.22) 1px,transparent 3px),radial-gradient(circle at 79% 90%,rgba(255,255,255,.15) 1px,transparent 4px),radial-gradient(circle at 93% 93%,rgba(255,255,255,.32) 1px,transparent 2px),radial-gradient(circle at 31% 18%,rgba(255,255,255,.2) 1px,transparent 2px)}
+.r{opacity:0;translate:0 12px;transition:opacity .35s,translate .35s}
+.in .r{opacity:1;translate:0 0;transition:opacity .6s var(--d,0s),translate .8s var(--e) var(--d,0s)}
+.info{position:absolute;inset:68cqh 0 auto;text-align:center;transition:opacity .4s,transform .5s var(--io),visibility .5s}
+.mask{overflow:hidden;font:400 calc(var(--u)*5.8)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em}
+.mask span{display:inline-block;color:var(--ink);transition:translate .35s var(--e),opacity .25s}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){.mask span,.detail h2{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.swap .mask span{translate:0 105%;opacity:0}
+p{font-weight:300;font-size:max(12px,calc(var(--u)*1));color:var(--muted);transition:opacity .25s}
+.swap p{opacity:0}
+.pill{display:inline-block;margin-top:calc(var(--u)*1.4);margin-inline:3px;min-height:44px;padding:.9em 2em;border-radius:99px;background:var(--soft);border:1px solid rgba(255,255,255,.2);color:var(--ink);font-size:11.5px;font-weight:500;letter-spacing:.14em;transition:background .3s,color .3s,border-color .3s,transform .2s}
+.pill:hover{background:#f2f5f5;color:#1f383b;border-color:#f2f5f5}.pill:active{transform:scale(.94)}
+.pill-primary{background:var(--silver);color:#1f383b;border-color:transparent;box-shadow:0 6px 18px rgba(10,24,26,.22)}
+.pill-primary:hover{background:#fff;color:#172b2e;border-color:#fff}
+.detail{position:absolute;inset:0;padding:0 8cqw 4cqh;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;visibility:hidden;opacity:0;transform:translateX(5cqw);transition:.45s var(--io)}
+.detail>*{pointer-events:auto}
+.detail h2{font:400 calc(var(--u)*4.5)/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;color:var(--ink)}
+.detail p{max-width:44ch;font-size:12.5px}
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:500 calc(var(--u)*2.1)/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.buy .pill{margin:0;font-family:Jost}
+.buy span{font:400 12px/1.2 Jost,sans-serif;color:var(--muted);letter-spacing:.06em}
+.pill.added{background:#f2f5f5;color:#1f383b}
+.open .info{opacity:0;transform:translateX(-20cqw);visibility:hidden}
+.open .detail{opacity:1;transform:none;visibility:visible;transition-delay:.2s}
+.open .cats,.open .views{opacity:0;visibility:hidden;transition:.3s}
+.fly{position:fixed;z-index:8;pointer-events:none}
+.fly img{width:100%;height:auto;display:block}
+.x{position:absolute;left:8cqw;top:90px;min-height:44px;font-size:12px;letter-spacing:.1em;color:var(--ink)}
+.x:hover{color:#fff;opacity:.85}
+.nx{position:absolute;top:40%;width:48px;height:48px;font-size:32px;color:#e7eff0;border-radius:50%;transition:background .2s}
+.nx:hover{background:rgba(255,255,255,.12)}
+section.s{max-width:1200px;margin:auto;padding:72px 5vw;scroll-margin-top:88px}
+.s h2{font:400 42px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--ink);margin-bottom:26px}
+.s h3{font:500 24px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--ink);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+
+/* Guia de formato de rosto */
+.face-hero{max-width:860px;margin:auto;text-align:center}
+.face-hero h2{font:300 clamp(38px,5.5vw,64px)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;margin-bottom:22px}
+.face-hero h2::after{display:none}
+.face-hero h2 span{display:block;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.face-sub{max-width:58ch;margin:0 auto 30px;font-size:15px;line-height:1.75;color:var(--muted)}
+.face-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px}
+.face-actions .pill{margin:0}
+.face-meta{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.face-picker{margin:24px auto 0;max-width:860px;padding:18px;border:1px solid var(--hair);background:rgba(255,255,255,.04);display:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.face-picker.open{display:grid}
+.fp-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid var(--hair);background:rgba(255,255,255,.03);text-align:center;transition:border-color .22s,background .22s,transform .2s}
+.fp-card:hover,.fp-card[aria-pressed=true]{border-color:var(--accent);background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.fp-card strong{font-size:14px;font-weight:500;color:#fff}
+.fp-card span{font-size:11px;line-height:1.35;color:var(--muted)}
+.face-banner{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:26px;padding:14px 20px;border:1px solid var(--hair);background:rgba(255,255,255,.06)}
+.face-banner.show{display:flex}
+.face-banner strong{font-weight:500;color:#fff;letter-spacing:.04em}
+.face-banner .pill{margin:0;min-height:38px;padding:0 1.2em}
+
+/* Óculos ideais para cada tipo de rosto */
+.ideal-sub{max-width:58ch;margin:-30px auto 44px;text-align:center;font-size:14px;line-height:1.65;color:var(--muted)}
+.ideal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ideal-card{display:flex;flex-direction:column;gap:12px;padding:26px 24px;border:1px solid var(--hair);background:rgba(255,255,255,.04);border-radius:2px;transition:border-color .25s,background .25s,transform .25s}
+.ideal-card:hover{border-color:var(--accent);background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.ideal-card h3{font:500 22px/1.25 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;color:#fff;margin:0}
+.ideal-card p{font-size:13.5px;line-height:1.7;color:var(--muted);margin-bottom:auto}
+.ideal-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ideal-chip{min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.06);font-size:12px;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.ideal-chip:hover{background:#f2f5f5;color:#1f383b;border-color:#f2f5f5}
+
+/* Modal do quiz de rosto */
+dialog.face-dlg{margin:auto;height:auto;max-height:min(90dvh,780px);width:min(640px,calc(100% - 24px));border:1px solid var(--line);border-radius:2px;padding:30px;box-shadow:0 28px 64px rgba(8,20,22,.48)}
+.fz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.fz-kicker{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.fz-close{width:40px;height:40px;border-radius:999px;border:1px solid var(--hair);display:grid;place-items:center;font-size:18px;color:var(--ink)}
+.fz-close:hover{background:rgba(255,255,255,.12)}
+.fz-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.fz-steps i{display:block;height:3px;background:rgba(255,255,255,.18);border-radius:2px}
+.fz-steps i.on{background:var(--silver)}
+.fz-title{font:300 clamp(28px,4vw,38px)/1.12 "Cormorant Garamond",Georgia,serif;color:#fff;margin-bottom:8px}
+.fz-hint{font-size:13.5px;line-height:1.65;color:var(--muted);margin-bottom:20px}
+.fz-opts{display:flex;flex-direction:column;gap:10px}
+.fz-opt{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;padding:16px 20px;border:1px solid var(--hair);background:rgba(255,255,255,.04);transition:border-color .22s,background .22s,transform .2s}
+.fz-opt:hover{border-color:var(--accent);background:rgba(255,255,255,.1);transform:translateX(2px)}
+.fz-opt strong{display:block;font-size:15px;font-weight:500;color:#fff;margin-bottom:2px}
+.fz-opt span{display:block;font-size:12.5px;color:var(--muted)}
+.fz-opt .arw{color:var(--accent);font-size:18px;flex:none}
+.fz-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;font-size:12px;color:var(--muted)}
+.fz-back{min-height:36px;padding:0 4px;color:var(--ink)}
+.fz-back:hover{text-decoration:underline}
+.fz-result{text-align:center}
+.fz-avatar{width:112px;height:126px;margin:0 auto 14px;display:grid;place-items:center}
+.fz-disclaimer{max-width:44ch;margin:12px auto 22px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.fz-result .pill-primary{width:100%;margin:0 0 8px}
+.fz-retry{display:block;margin:8px auto 0;min-height:40px;padding:0 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fz-retry:hover{color:#fff}
+
+/* Formatos */
+.shape-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.shape-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;text-align:center;color:var(--ink);transition:transform .35s var(--e)}
+.shape-card:hover{transform:translateY(-4px)}
+.shape-box{width:100%;aspect-ratio:1/1;border-radius:18px;background:#fbf4ef;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;padding:18px;overflow:hidden;box-shadow:0 14px 32px rgba(10,24,26,.18);transition:border-color .3s var(--e),box-shadow .3s var(--e)}
+.shape-card:hover .shape-box,.shape-card[aria-pressed=true] .shape-box{border-color:#eef3f4;box-shadow:0 18px 36px rgba(10,24,26,.28)}
+.shape-box img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(24,38,40,.18));transition:transform .5s var(--e)}
+.shape-card:hover .shape-box img{transform:scale(1.06)}
+.shape-name{font:500 18px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:var(--ink)}
+.card{padding:20px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(10,24,26,.14);transition:background .25s var(--e),border-color .25s var(--e),transform .25s var(--e)}
+.card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;filter:drop-shadow(0 12px 18px rgba(10,24,26,.28))}
+.card h3{margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px}
+.bar .pill{margin:0}
+.card .pill{margin:12px 4px 0 0}
+[aria-pressed=true].pill{background:var(--silver);color:#1f383b;border-color:transparent}
+.sort{position:relative;margin-left:auto;z-index:15}
+.sort-btn{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 18px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line);box-shadow:0 6px 20px rgba(10,24,26,.14),inset 0 1px 0 rgba(255,255,255,.18);font:400 13px/1 Jost,sans-serif;color:var(--ink);white-space:nowrap;transition:background .22s var(--e),border-color .22s var(--e),box-shadow .22s var(--e)}
+.sort-btn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.36)}
+.sort-btn:focus-visible,.sort.open .sort-btn{outline:0;border-color:var(--accent);background:rgba(255,255,255,.18);box-shadow:0 0 0 3px rgba(214,225,227,.22),0 8px 24px rgba(10,24,26,.2)}
+.sort-btn .sl{font:500 10px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bdd0d2;padding-right:10px;border-right:1px solid rgba(255,255,255,.2)}
+.sort-btn .sv{font-weight:500;color:#fff}
+.sort-btn .chev{width:14px;height:14px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s var(--e)}
+.sort.open .sort-btn .chev{transform:rotate(180deg)}
+.sort-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:max(100%,240px);padding:6px;display:flex;flex-direction:column;gap:2px;border-radius:18px;background:var(--glass-solid);border:1px solid var(--line);box-shadow:0 20px 44px rgba(10,24,26,.34),inset 0 1px 0 rgba(255,255,255,.22);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .2s var(--e),transform .24s var(--e),visibility .2s}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sort-menu{background:rgba(34,58,61,.78);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}}
+.sort.open .sort-menu{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.sort-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:40px;padding:0 12px;border-radius:12px;font:400 13.5px/1 Jost,sans-serif;color:#e5eeee;text-align:left;white-space:nowrap;transition:background .18s var(--e),color .18s var(--e)}
+.sort-opt:hover,.sort-opt:focus-visible{outline:0;background:rgba(255,255,255,.14);color:#fff}
+.sort-opt[aria-selected=true]{background:var(--silver);color:#1f383b;font-weight:500;box-shadow:0 4px 12px rgba(10,24,26,.2)}
+.sort-opt[aria-selected=true]:hover,.sort-opt[aria-selected=true]:focus-visible{background:#fff;color:#172b2e}
+.sort-opt .ck{width:14px;height:14px;flex:none;fill:none;stroke:#26464a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .18s var(--e),transform .22s var(--e)}
+.sort-opt[aria-selected=true] .ck{opacity:1;transform:scale(1)}
+summary{cursor:pointer;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);color:var(--ink)}
+details p{padding-bottom:14px}
+input,select{font:inherit;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);max-width:100%}
+input::placeholder{color:#b6c8ca}
+#news{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#news .pill{margin:0}
+#news input{min-width:min(100%,280px)}
+dialog:not(.face-dlg){margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100%);border:0;border-left:1px solid var(--line);background:rgba(36,61,65,.96);color:var(--ink);padding:24px;overflow:auto;box-shadow:-16px 0 44px rgba(8,20,22,.36)}
+dialog.face-dlg{background:rgba(33,57,60,.98);color:var(--ink)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){dialog:not(.face-dlg){background:rgba(36,61,65,.86);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}dialog.face-dlg{background:rgba(33,57,60,.92);-webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%)}}
+dialog::backdrop{background:rgba(12,26,28,.62)}
+dialog h2{font:400 34px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;margin:12px 0 16px}
+dialog h3{font:500 22px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+dialog input{width:100%;margin:6px 0}
+dialog form .pill{margin:10px 0 14px}
+.row{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.row img{width:84px;height:84px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 12px rgba(10,24,26,.28))}
+.row button{min-width:36px;min-height:44px;color:var(--ink)}
+.row button:hover{color:#fff;text-decoration:underline}
+footer{text-align:center;padding:48px 5vw 40px;border-top:1px solid rgba(255,255,255,.14)}
+.f-brand{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.f-brand .emblem{width:34px;height:41px}
+.f-brand .wm{width:118px;height:46px}
+footer nav-links,footer .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+footer button{min-height:44px;padding:0 12px;color:var(--muted);font-size:13px;transition:color .2s}
+footer button:hover{color:#fff}
+footer p{margin-top:8px;font-size:12px}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50%;background:#f2f5f5;color:#1e3639;font-weight:500;padding:12px 22px;border-radius:99px;box-shadow:0 12px 30px rgba(10,24,26,.3);z-index:70}#toast:empty{display:none}
+@media(max-width:1023px){nav{grid-template-columns:1fr 164px 1fr}.logo .emblem{width:24px;height:30px}.logo .wm{width:84px;height:34px}.cats{left:12px;right:12px;top:calc(82px + env(safe-area-inset-top));width:auto;max-width:max-content;margin-inline:auto;flex-direction:row;align-items:center;gap:4px;padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.cats::-webkit-scrollbar{display:none}.cats .cl{display:none}.cats .sep{width:1px;height:18px;margin:0 2px;flex:none}.cats button{width:auto;min-height:38px;padding:0 13px;border-radius:999px;gap:6px;flex:none;font-size:13px}.cats button:hover{transform:none}.cats button .nm::before{display:none}.views{top:calc(138px + env(safe-area-inset-top));right:12px}.face-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.ideal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.burger{display:block}header{justify-content:center;inset:calc(10px + env(safe-area-inset-top)) 12px auto}nav{display:none}nav.show{display:flex;flex-direction:column;gap:4px;position:absolute;inset:calc(100% + 10px) 0 auto;border-radius:24px;background:var(--glass-solid);border:1px solid var(--line);padding:10px;box-shadow:0 18px 42px rgba(10,24,26,.32),inset 0 1px 0 rgba(255,255,255,.22)}@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav.show{background:rgba(36,61,65,.78);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%)}}nav.show div{display:contents}nav.show a,nav.show button{width:100%;min-height:44px}.tools{right:6px}.tools .i{width:18px}}
+@media(max-width:767px){#app{min-height:540px}.cats{max-width:calc(100% - 24px);top:calc(82px + env(safe-area-inset-top))}.cats button{min-height:40px;padding:0 12px}.views{top:calc(142px + env(safe-area-inset-top));right:12px}
+.g{width:min(76vw,38svh);top:41%}.shadow{left:36cqw;width:28cqw;top:52cqh}.info{top:61cqh;padding-inline:12px}.mask{font-size:clamp(40px,12vw,52px)}.pill{padding:.85em 1.4em;font-size:11px}
+.detail{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:8px;padding:0 20px calc(18px + env(safe-area-inset-bottom))}.detail h2{font-size:34px}.buy{font-size:26px;align-items:center}.x{left:16px;top:calc(84px + env(safe-area-inset-top))}.nx{top:34%}.open .g.act{top:34%}
+.shape-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.face-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ideal-grid{grid-template-columns:1fr}
+dialog.face-dlg{padding:22px 18px}
+.sort{margin-left:0;margin-top:6px;width:100%}.sort-btn{width:100%;justify-content:space-between}.sort-btn .sv{margin-right:auto}.sort-menu{left:0;right:0;min-width:100%;transform-origin:top center}}
+@media(max-width:420px){.logo .emblem{width:22px;height:27px}.logo .wm{width:76px;height:30px}.logo{gap:5px}}
+@media(max-height:520px){#app{min-height:440px}.cats{left:12px;right:12px;top:78px;width:auto;max-width:max-content;margin-inline:auto;flex-direction:row;align-items:center;gap:4px;padding:4px;border-radius:999px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.cats .cl,.cats button .nm::before{display:none}.cats .sep{width:1px;height:16px;margin:0 2px;flex:none}.cats button{width:auto;min-height:32px;padding:0 11px;border-radius:999px;font-size:12px;gap:5px;flex:none}.cats button:hover{transform:none}.g{width:58svh}.info{top:66cqh}.mask{font-size:34px}.info p{display:none}.detail{flex-direction:row;align-items:flex-end}.detail h2{font-size:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}</style> 
+<style id="luxo">
+:root{--hair:rgba(226,236,238,.24);--hair2:rgba(226,236,238,.12);--dark:#1f383b}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:#d6e1e3;color:var(--dark)}
+
+/* Cabeçalho */
+header{inset:0 0 auto;max-width:none;height:calc(72px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);border-radius:0;border:0;border-bottom:1px solid var(--hair2);box-shadow:none;background:rgba(45,76,80,.82)}
+nav{top:env(safe-area-inset-top)}
+nav div{gap:14px}
+nav a,nav button{font-size:11px;font-weight:400;letter-spacing:.22em;border-radius:0;padding:0 8px;background:linear-gradient(#e8eff0,#e8eff0) 50% calc(100% - 7px)/0 1px no-repeat;transition:background-size .4s var(--e),color .3s}
+nav a:hover,nav button:hover{background-color:transparent;background-size:calc(100% - 16px) 1px}
+.tools{right:max(10px,2vw)}
+
+/* Botões e campos */
+.pill,input,select,.sort-btn,.sort-menu,.views button,#toast{border-radius:2px}
+.sort-opt{border-radius:0}
+.pill{min-height:48px;padding:0 2em;background:transparent;border:1px solid var(--hair);font-size:10.5px;font-weight:500;letter-spacing:.22em;transition:background-position .6s var(--e),background-color .3s,color .3s,border-color .3s,transform .2s}
+.pill-primary,[aria-pressed=true].pill{background:linear-gradient(110deg,#c3cdd0,#fff 30%,#b4c3c7 55%,#f2f6f7 80%,#c3cdd0) 0 0/220% 100%;border-color:transparent;color:var(--dark);box-shadow:none}
+.pill-primary:hover{background-position:100% 0;border-color:transparent;color:var(--dark)}
+
+/* Vitrine em arco */
+#app::before,#app::after{content:"";position:absolute;pointer-events:none;left:50%;translate:-50%;transition:opacity .5s}
+#app::before{top:92px;bottom:33%;width:min(46%,66svh);border-radius:999px 999px 0 0;border:1px solid var(--hair);border-bottom:0;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.015))}
+#app::after{top:67%;width:74%;height:1px;background:linear-gradient(90deg,transparent,rgba(240,248,249,.6),transparent)}
+#app.open::before,#app.open::after,#app.grid-on::before,#app.grid-on::after{opacity:0}
+.info p{letter-spacing:.06em}
+.mask{font-weight:300;letter-spacing:.24em;padding-left:.24em}
+.detail h2{font-weight:300;letter-spacing:.14em}
+.views button{background:transparent}
+.views [aria-pressed=true]{background:var(--silver);box-shadow:none}
+
+/* Seções */
+section.s{padding:112px 5vw;border-top:1px solid var(--hair2)}
+section.s:first-of-type{border-top:0}
+.s h2{text-align:center;font-weight:300;font-size:clamp(36px,5vw,58px);letter-spacing:.06em;margin-bottom:52px}
+.s h2::after{content:"";display:block;width:56px;height:1px;margin:22px auto 0;background:var(--silver)}
+section.s:not(#collection):not(#shapes):not(#face-guide):not(#ideal-glasses) .grid>div{border-top:1px solid var(--hair);padding-top:24px}
+.s h3{font-weight:400;font-size:26px;letter-spacing:.08em}
+
+/* Coleção */
+.bar{justify-content:center;margin-bottom:52px;gap:6px}
+.bar .pill{min-height:44px;padding:0 1.5em}
+.sort{margin-left:12px}
+#cards{gap:64px 28px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.card:hover{background:none;transform:none}
+.card>button[data-a=open]{width:100%;padding:34px 18px 18px;border-radius:999px 999px 0 0;background:linear-gradient(rgba(255,255,255,.11),rgba(255,255,255,.025));border-bottom:1px solid var(--hair);transition:background-color .4s}
+.card>button[data-a=open]:hover{background-color:rgba(255,255,255,.07)}
+.card img{transition:scale .7s var(--e)}
+.card>button:hover img{scale:1.07}
+.card h3{margin-top:22px;letter-spacing:.22em}
+.card p{min-height:2.8em;max-width:30ch;margin-bottom:auto}
+.card .pill{margin:14px 3px 0;min-height:44px;padding:0 1.4em}
+
+/* Textos, newsletter, rodapé */
+.s details{max-width:780px;margin-inline:auto}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;list-style:none;padding:26px 0;border-color:var(--hair);font:400 23px/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:200 26px/1 Jost,sans-serif}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;line-height:1.8;max-width:62ch;padding-bottom:28px}
+#news{justify-content:center}
+#news input{background:transparent;border:0;border-bottom:1px solid var(--hair);border-radius:0;min-width:min(100%,340px);padding:0 4px}
+footer{padding:88px 5vw 56px;background:rgba(20,40,43,.22)}
+.f-brand{margin-bottom:34px}
+footer button{font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:0 16px}
+footer p{margin-top:28px;letter-spacing:.14em}
+dialog h2{font-weight:300;letter-spacing:.1em}
+
+/* Telas */
+@media(min-width:768px) and (min-height:521px){.g{width:calc(var(--u)*34)}.info{top:68.5cqh}.mask{font-size:calc(var(--u)*6.2)}}
+@media(min-width:1024px) and (min-height:521px){
+.cats{background:none;border:0;border-left:1px solid var(--hair);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 0 4px 8px}
+.cats button{border-radius:0;letter-spacing:.08em}
+.cats button .nm::before{display:none}
+.cats button[aria-pressed=true]{background:linear-gradient(90deg,rgba(255,255,255,.16),transparent);box-shadow:inset 2px 0 #eef3f4;color:#fff}
+.cats button[aria-pressed=true] .ct{color:#d6e1e3}
+}
+@media(max-width:900px){nav.show{margin-inline:10px;border-radius:2px}}
+@media(max-width:767px){#app::before{top:198px;bottom:41%;width:84%}#app::after{top:59.5%;width:88%}section.s{padding:76px 20px}.pill{padding:0 1.3em;letter-spacing:.16em}.sort{margin-left:0}#cards{gap:52px 16px}}
+@media(max-height:520px){#app::before,#app::after{display:none}}
+</style>
+<style id="ello-intro-css">
+#ello-intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#395d61;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;animation:ei-gone .3s 3.6s forwards}
+#ello-intro.ei-open{background:transparent}
+#ello-intro.ei-skip{opacity:0;transition:opacity .25s}
+.ei-veil{position:absolute;inset:0;width:100%;height:100%}
+.ei-logo{position:relative;width:min(56vw,240px,46vh);aspect-ratio:180/181;transition:opacity .25s,scale .5s}
+.ei-open .ei-logo{opacity:0;scale:1.04}
+.ei-logo svg{position:absolute;overflow:visible}
+.ei-mark{left:27.78%;top:0;width:44.44%;height:53.6%}
+.ei-mark path{stroke-dasharray:1;stroke-dashoffset:1;animation:ei-draw 1.2s cubic-bezier(.65,0,.35,1) forwards}
+.ei-name{left:0;top:58%;width:100%;height:42%;opacity:0;filter:blur(12px);animation:ei-focus .9s 1s ease-out forwards}
+.ei-shine{inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px #fff)}
+.ei-shine rect{animation:ei-shine .5s 1.8s ease-in-out both}
+.ei-run #app .info .r{--d:.45s}
+.ei-run #app.in .g img{transition-delay:.45s}
+@keyframes ei-draw{to{stroke-dashoffset:0}}
+@keyframes ei-focus{to{opacity:1;filter:blur(0)}}
+@keyframes ei-shine{from{transform:translateX(-60px) skewX(-18deg)}to{transform:translateX(250px) skewX(-18deg)}}
+@keyframes ei-gone{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#ello-intro{display:none}}
+</style>
+</head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="ello-sil" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c3cdd0"/><stop offset="28%" stop-color="#ffffff"/><stop offset="56%" stop-color="#9fb0b5"/><stop offset="82%" stop-color="#eef3f4"/><stop offset="100%" stop-color="#b8c4c8"/></linearGradient>
+<symbol id="ello-mark" viewBox="19 20 60 73"><g fill="none" stroke="url(#ello-sil)" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6"><path d="M64.5 39.5L72 26H26L49 66L57.6 51"/><path d="M31.5 45H26L49 85L72 45H43.5"/></g></symbol>
+<symbol id="ello-wm" viewBox="0 0 180 76"><text x="90" y="18" text-anchor="middle" fill="#eef3f4" font-family="Jost,sans-serif" font-weight="300" font-size="16" letter-spacing="4.2">ÓTICAS</text><text x="90" y="59" text-anchor="middle" fill="url(#ello-sil)" font-family="'Cormorant Garamond',Georgia,serif" font-weight="400" font-size="52" letter-spacing="4">ELLO</text><path d="M18 61Q48 61.5 70 68.5Q92 75 108 62.5Q91 70 70 64.5Q48 59.5 18 61Z" fill="url(#ello-sil)"/></symbol>
+</defs></svg>
+<div id="ello-intro" aria-hidden="true">
+<svg class="ei-veil"><path fill="#395d61" fill-rule="evenodd"/><path fill="none" stroke="#e2ecee" stroke-opacity=".5"/></svg>
+<div class="ei-logo">
+<svg class="ei-mark" viewBox="19 20 60 73" fill="none" stroke="url(#ello-sil)" stroke-width="3.2" stroke-miterlimit="6"><path pathLength="1" d="M64.5 39.5L72 26H26L49 66L57.6 51"/><path pathLength="1" d="M31.5 45H26L49 85L72 45H43.5"/></svg>
+<svg class="ei-name" viewBox="0 0 180 76"><use href="#ello-wm"/></svg>
+<svg class="ei-shine" viewBox="0 0 180 181"><defs>
+<linearGradient id="ei-g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="ei-m" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="181"><svg x="50" y="0" width="80" height="97" viewBox="19 20 60 73" fill="none" stroke="#fff" stroke-width="3.2" stroke-miterlimit="6"><path d="M64.5 39.5L72 26H26L49 66L57.6 51"/><path d="M31.5 45H26L49 85L72 45H43.5"/></svg><use href="#ello-wm" x="0" y="105" width="180" height="76"/></mask>
+</defs><g mask="url(#ei-m)"><rect width="50" height="181" fill="url(#ei-g)"/></g></svg>
+</div></div>
+<script>
+(()=>{
+const el=document.getElementById('ello-intro'),root=document.documentElement;
+if(location.hash.startsWith('#produto-')||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
+let release,timer,raf,busy=false,ended=false;
+window.elloIntro=new Promise(r=>release=r);
+root.classList.add('ei-run');
+const done=()=>{if(ended)return;ended=true;clearTimeout(timer);cancelAnimationFrame(raf);removeEventListener('keydown',onKey,true);el.remove();release()};
+const skip=()=>{clearTimeout(timer);cancelAnimationFrame(raf);busy=true;removeEventListener('keydown',onKey,true);root.classList.remove('ei-run');el.classList.add('ei-skip');release();setTimeout(done,260)};
+const onKey=e=>{if(!(e.ctrlKey||e.metaKey||e.altKey||e.key==='Tab'||/^F\d/.test(e.key))){e.preventDefault();e.stopImmediatePropagation()}skip()};
+const open=()=>{
+ if(busy||ended)return;busy=true;
+ const [veil,edge]=el.querySelectorAll('.ei-veil path'),W=el.clientWidth,H=el.clientHeight,cx=W/2,cy=H*.55,R=Math.hypot(cx,cy)*1.04,t0=performance.now();
+ const frame=t=>{
+  const p=Math.min(1,Math.max(0,(t-t0)/700)),k=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
+  const r=R*k,b=cy+(H-cy+2)*Math.min(1,k*2.5),arch=`M${cx-r} ${b}V${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}V${b}`;
+  veil.setAttribute('d',`M0 0H${W}V${H}H0Z ${arch}Z`);edge.setAttribute('d',arch);
+  if(p<1)raf=requestAnimationFrame(frame);else done();
+ };
+ frame(t0);el.classList.add('ei-open');release();
+};
+el.addEventListener('click',skip);
+['wheel','touchmove'].forEach(n=>el.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+addEventListener('keydown',onKey,true);
+requestAnimationFrame(()=>{if(!busy)timer=setTimeout(open,2300)});
+setTimeout(done,4000);
+})();
+</script>
+<header><button class="burger" data-a="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">≡</button>
+<nav id="nav" aria-label="Navegação principal"><div><button data-a="filter" data-v="men">MASCULINO</button><button data-a="filter" data-v="women">FEMININO</button><a href="#collection">COLEÇÃO</a></div><div><a href="#face-guide">ROSTO</a><a href="#journal">DIÁRIO</a><button data-a="wish">FAVORITOS</button></div></nav>
+<button class="logo" data-a="home" aria-label="Óticas Ello — Início"><svg class="emblem" aria-hidden="true"><use href="#ello-mark"/></svg><svg class="wm" aria-hidden="true"><use href="#ello-wm"/></svg></button>
+<div class="tools"><button data-a="search" aria-label="Buscar óculos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button data-a="bag" aria-label="Abrir carrinho"><b id="bag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 9V6a3 3 0 0 1 6 0v3"/></svg><i id="count"></i></b></button></div></header>
+<main><div id="app">
+<div class="views r"><button data-a="view" data-v="1" aria-label="Visualização em grade" aria-pressed="false">⊞</button><button data-a="view" data-v="0" aria-label="Visualização em foco" aria-pressed="true">◉</button></div>
+<aside class="cats r" id="cats" aria-label="Filtrar modelos"></aside><div class="speck" aria-hidden="true"></div><i class="shadow r" aria-hidden="true"></i><div id="stage"></div>
+<div class="info"><h1 class="mask r"><span id="name">LUMEN</span></h1><p class="r" id="desc">Óculos Quadrado Cinza Translúcido · R$ 310</p><p class="r">Acetato artesanal · Polarizado UV400</p><div class="r"><button class="pill pill-primary" data-a="add">ADICIONAR AO CARRINHO</button><button class="pill" data-a="detail">EXPLORAR MODELO</button></div></div>
+<div class="detail" id="detail"></div></div>
+<section class="s" id="face-guide"><div class="face-hero">
+<h2><span>Óculos para cada</span><span>formato de rosto.</span></h2>
+<p class="face-sub">Qual óculos combina com o seu rosto? Descubra o seu tipo de rosto em 3 perguntas e veja as armações de óculos de grau e de sol que mais valorizam os seus traços.</p>
+<div class="face-actions">
+<button type="button" class="pill pill-primary" data-a="faceOpen">DESCOBRIR MEU FORMATO →</button>
+<button type="button" class="pill" data-a="facePicker" aria-expanded="false">JÁ SEI MEU FORMATO ↗</button>
+</div>
+<div class="face-meta"><span>◷ 3 perguntas rápidas</span><span>•</span><span>Menos de 1 minuto</span><span>•</span><span>Sem enviar foto</span></div>
+<div class="face-picker" id="face-picker" role="group" aria-label="Escolher formato de rosto">
+<button type="button" class="fp-card" data-a="faceResult" data-v="oval"><strong>Oval</strong><span>Traços equilibrados</span></button>
+<button type="button" class="fp-card" data-a="faceResult" data-v="round"><strong>Redondo</strong><span>Contornos suaves</span></button>
+<button type="button" class="fp-card" data-a="faceResult" data-v="square"><strong>Quadrado</strong><span>Ângulos marcados</span></button>
+<button type="button" class="fp-card" data-a="faceResult" data-v="elongated"><strong>Alongado</strong><span>Mais longo que largo</span></button>
+<button type="button" class="fp-card" data-a="faceResult" data-v="heart"><strong>Coração</strong><span>Testa mais larga</span></button>
+<button type="button" class="fp-card" data-a="faceResult" data-v="triangle"><strong>Triangular</strong><span>Maxilar largo</span></button>
+</div>
+</div></section>
+<section class="s" id="ideal-glasses"><h2>Óculos ideais para cada tipo de rosto</h2>
+<p class="ideal-sub">As mesmas dicas valem para óculos de grau e óculos de sol, femininos e masculinos.</p>
+<div class="ideal-grid">
+<article class="ideal-card"><h3>Óculos para rosto redondo</h3><p>Largura e altura parecidas, bochechas cheias e contornos suaves. A melhor armação para rosto redondo tem linhas retas: óculos quadrados, retangulares ou gatinho criam contraste e dão mais definição ao olhar.</p><div class="ideal-tags"><button type="button" class="ideal-chip" data-a="filter" data-v="square" data-scroll="1">Óculos quadrados</button><button type="button" class="ideal-chip" data-a="filter" data-v="rect" data-scroll="1">Óculos retangulares</button><button type="button" class="ideal-chip" data-a="filter" data-v="cat" data-scroll="1">Óculos gatinho</button></div></article>
+<article class="ideal-card"><h3>Óculos para rosto oval</h3><p>Um pouco mais comprido que largo, com testa e queixo suavemente arredondados. É o formato mais versátil: a armação para rosto oval pode ser quadrada, redonda ou gatinho, desde que a largura acompanhe a do rosto.</p><div class="ideal-tags"><button type="button" class="ideal-chip" data-a="filter" data-v="square" data-scroll="1">Óculos quadrados</button><button type="button" class="ideal-chip" data-a="filter" data-v="round" data-scroll="1">Óculos redondos</button><button type="button" class="ideal-chip" data-a="filter" data-v="cat" data-scroll="1">Óculos gatinho</button></div></article>
+<article class="ideal-card"><h3>Óculos para rosto quadrado</h3><p>Testa, maçãs do rosto e maxilar com larguras próximas e ângulos bem definidos. Armações redondas, ovais ou gatinho, com cantos arredondados, suavizam as linhas marcadas do maxilar.</p><div class="ideal-tags"><button type="button" class="ideal-chip" data-a="filter" data-v="round" data-scroll="1">Óculos redondos</button><button type="button" class="ideal-chip" data-a="filter" data-v="oval" data-scroll="1">Óculos ovais</button><button type="button" class="ideal-chip" data-a="filter" data-v="cat" data-scroll="1">Óculos gatinho</button></div></article>
+<article class="ideal-card"><h3>Óculos para rosto fino e comprido</h3><p>O rosto alongado, também chamado de retangular ou oblongo, é bem mais comprido que largo. Armações quadradas ou redondas com lentes mais altas equilibram o comprimento do rosto.</p><div class="ideal-tags"><button type="button" class="ideal-chip" data-a="filter" data-v="square" data-scroll="1">Óculos quadrados</button><button type="button" class="ideal-chip" data-a="filter" data-v="round" data-scroll="1">Óculos redondos</button></div></article>
+<article class="ideal-card"><h3>Óculos para rosto coração</h3><p>No rosto coração, ou triângulo invertido, a testa é mais larga e o rosto afina até o queixo. Óculos ovais, redondos ou gatinho, com aro superior leve, equilibram a parte de cima.</p><div class="ideal-tags"><button type="button" class="ideal-chip" data-a="filter" data-v="oval" data-scroll="1">Óculos ovais</button><button type="button" class="ideal-chip" data-a="filter" data-v="round" data-scroll="1">Óculos redondos</button><button type="button" class="ideal-chip" data-a="filter" data-v="cat" data-scroll="1">Óculos gatinho</button></div></article>
+<article class="ideal-card"><h3>Óculos para rosto triangular</h3><p>Testa mais estreita e maxilar mais largo. Armações redondas e ovais, com detalhes na parte superior, levam a atenção para o olhar e equilibram a parte de baixo do rosto.</p><div class="ideal-tags"><button type="button" class="ideal-chip" data-a="filter" data-v="round" data-scroll="1">Óculos redondos</button><button type="button" class="ideal-chip" data-a="filter" data-v="oval" data-scroll="1">Óculos ovais</button></div></article>
+</div></section>
+<section class="s" id="shapes"><h2>Compre por Formato de Armação</h2><div class="shape-grid">
+<button type="button" class="shape-card" data-a="filter" data-v="square" data-scroll="1" aria-pressed="false"><span class="shape-box"><img src="oculos-01.webp" alt="Armação Quadrada" loading="lazy" decoding="async"></span><span class="shape-name">Quadrado</span></button>
+<button type="button" class="shape-card" data-a="filter" data-v="round" data-scroll="1" aria-pressed="false"><span class="shape-box"><img src="oculos-03.webp" alt="Armação Redonda" loading="lazy" decoding="async"></span><span class="shape-name">Redondo</span></button>
+<button type="button" class="shape-card" data-a="filter" data-v="cat" data-scroll="1" aria-pressed="false"><span class="shape-box"><img src="oculos-07.webp" alt="Armação Gatinho" loading="lazy" decoding="async"></span><span class="shape-name">Gatinho</span></button>
+<button type="button" class="shape-card" data-a="filter" data-v="oval" data-scroll="1" aria-pressed="false"><span class="shape-box"><img src="oculos-10.webp" alt="Armação Oval" loading="lazy" decoding="async"></span><span class="shape-name">Oval</span></button>
+<button type="button" class="shape-card" data-a="filter" data-v="rect" data-scroll="1" aria-pressed="false"><span class="shape-box"><img src="oculos-13.webp" alt="Armação Retangular" loading="lazy" decoding="async"></span><span class="shape-name">Retangular</span></button>
+</div></section>
+<section class="s" id="collection"><h2>A coleção</h2><div class="face-banner" id="face-banner" aria-live="polite"></div><div class="bar" id="bar"></div><div class="grid" id="cards"></div></section>
+<section class="s"><h2>Por que a Óticas Ello</h2><div class="grid"><div><h3>Acetato estilo italiano</h3><p>Armações densas e polidas à mão que mantêm o formato e a cor.</p></div><div><h3>Lentes polarizadas UV400</h3><p>Lentes categoria 3 que reduzem o reflexo e bloqueiam raios UVA e UVB.</p></div><div><h3>Dobradiças com acabamento manual</h3><p>Dobradiças de aço ajustadas par por par.</p></div></div></section>
+<section class="s" id="journal"><h2>Diário</h2><details><summary>Qual armação combina com o seu rosto?</summary><p>Rostos redondos ganham definição com armações quadradas. Rostos angulosos suavizam com modelos redondos. Rostos em formato de coração equilibram bem com gatinho.</p></details><details><summary>Cuidados com o acetato</summary><p>Enxágue com água morna, seque com microfibra, guarde no estojo e evite deixar no painel quente do carro.</p></details></section>
+<section class="s"><h2>Dúvidas</h2><details><summary>Frete e devoluções</summary><p>Frete grátis acima de R$ 250; abaixo disso, R$ 15. Devoluções em até 30 dias.</p></details><details><summary>Garantia e medidas</summary><p>Garantia de 2 anos. As medidas indicam lente · ponte · haste, em mm.</p></details></section>
+<section class="s"><h2>10% off no seu primeiro par</h2><form id="news"><input type="email" required aria-label="E-mail" placeholder="voce@email.com"><button class="pill">ASSINAR</button></form></section></main>
+<footer><div class="f-brand" aria-label="Óticas Ello"><svg class="emblem" aria-hidden="true"><use href="#ello-mark"/></svg><svg class="wm" aria-hidden="true"><use href="#ello-wm"/></svg></div><div class="f-links"><button data-a="info" data-v="Frete">Frete</button><button data-a="info" data-v="Devoluções">Devoluções</button><button data-a="info" data-v="Privacidade">Privacidade</button><button data-a="info" data-v="Termos">Termos</button><button data-a="info" data-v="Contato">Contato</button></div><p>© 2026 Óticas Ello</p></footer>
+<dialog id="dlg" aria-labelledby="dt"><button data-a="close" class="pill">✕ Fechar</button><h2 id="dt"></h2><div id="db"></div></dialog>
+<dialog id="face-dlg" class="face-dlg" aria-label="Descubra seu formato de rosto"><div id="face-body"></div></dialog>
+<p id="toast" role="status"></p>
+<script>
+(()=>{
+/* Os 15 óculos — troque os nomes de arquivo se necessário */
+const P=[
+ ['LUMEN','Óculos Quadrado Cinza Translúcido',310,'square','oculos-01.webp','Cinza Translúcido','unisex','54·19·145'],
+ ['KAEL','Óculos Navegador Preto Dourado',295,'square','oculos-02.webp','Preto / Dourado','men','56·18·145'],
+ ['ODEN','Óculos Redondo Tartaruga Verde',270,'round','oculos-03.webp','Tartaruga / Verde','unisex','49·21·145'],
+ ['SOREN','Óculos Retangular Tartaruga',285,'square','oculos-04.webp','Tartaruga / Marrom','unisex','53·18·145'],
+ ['NOIR','Óculos Quadrado Fumê Prata',290,'square','oculos-05.webp','Fumê Translúcido','unisex','55·18·145'],
+ ['BRAM','Óculos Navegador Marrom Duplo',280,'square','oculos-06.webp','Marrom Translúcido','men','56·17·145'],
+ ['MIREI','Óculos Gatinho Tartaruga Degradê',295,'cat','oculos-07.webp','Tartaruga / Degradê','women','53·17·140'],
+ ['AXEL','Óculos Quadrado Azul Translúcido',285,'square','oculos-08.webp','Azul Marinho','men','54·19·145'],
+ ['VERA','Óculos Geométrico Dourado',260,'cat','oculos-09.webp','Dourado / Preto','women','52·19·140'],
+ ['AURA','Óculos Oval Dourado Marrom',275,'round','oculos-10.webp','Dourado / Marrom','women','50·20·140'],
+ ['KRON','Óculos Aviador Quadrado Dourado',310,'square','oculos-11.webp','Dourado / Escuro','men','57·16·145'],
+ ['ORION','Óculos Navegador Preto Ponte Dupla',320,'square','oculos-12.webp','Preto / Ponteira Dourada','men','56·18·145'],
+ ['LYRA','Óculos Retangular Prata Claro',265,'square','oculos-13.webp','Prata / Lente Clara','unisex','52·18·140'],
+ ['SOLIS','Óculos Oval Dourado Degradê',275,'round','oculos-14.webp','Dourado / Degradê','women','50·20·140'],
+ ['APEX','Óculos Aviador Dourado Degradê',305,'square','oculos-15.webp','Dourado / Fumê','men','57·16·145']
+];
+const SH={square:'quadrado',cat:'gatinho',round:'redondo',oval:'oval',rect:'retangular'};
+const SO=[['','Destaques'],['1','Preço: menor para maior'],['-1','Preço: maior para menor']];
+
+const FACE_Q=[
+ {
+  kicker:'DESCUBRA SEU FORMATO',step:1,
+  title:'Comparando a altura e a largura, seu rosto é...',
+  hint:'Observe do topo da testa até a ponta do queixo e compare com a largura das bochechas.',
+  opts:[
+   {t:'Tão comprido quanto largo',d:'As medidas parecem bem parecidas.',s:{round:2,square:2,triangle:1}},
+   {t:'Um pouco mais comprido',d:'A altura é levemente maior que a largura.',s:{oval:3,heart:2,elongated:1}},
+   {t:'Bem mais comprido que largo',d:'O comprimento se destaca claramente.',s:{elongated:3,oval:1}}
+  ]
+ },
+ {
+  kicker:'DESCUBRA SEU FORMATO',step:2,
+  title:'Qual é a parte mais larga do seu rosto?',
+  hint:'Compare a testa, as maçãs do rosto e a linha do maxilar.',
+  opts:[
+   {t:'As larguras são parecidas',d:'Testa, bochechas e maxilar se alinham.',s:{oval:2,square:2,round:1}},
+   {t:'A testa',d:'A parte superior é mais larga.',s:{heart:3,oval:1}},
+   {t:'O maxilar',d:'A parte inferior é mais larga.',s:{triangle:3,square:1}},
+   {t:'As maçãs do rosto',d:'A região das bochechas se destaca.',s:{round:2,oval:2,heart:1}}
+  ]
+ },
+ {
+  kicker:'DESCUBRA SEU FORMATO',step:3,
+  title:'Como é o contorno do seu queixo e maxilar?',
+  hint:'Olhe para os cantos do maxilar e para a ponta do queixo.',
+  opts:[
+   {t:'Arredondado e suave',d:'Sem ângulos muito marcados.',s:{oval:3,round:3}},
+   {t:'Reto e angular',d:'O maxilar tem cantos bem definidos.',s:{square:3,triangle:1}},
+   {t:'Mais estreito e pontudo',d:'O rosto afina até a ponta do queixo.',s:{heart:3,elongated:1}}
+  ]
+ }
+];
+
+const FACE_INFO={
+ oval:{
+  label:'Seu rosto parece oval',
+  desc:'Traços equilibrados, um pouco mais comprido que largo, com testa e queixo suavemente arredondados.',
+  tip:'Armações quadradas, redondas ou gatinho combinam bem, desde que a largura acompanhe o rosto.',
+  filter:'square',
+  svg:'<path d="M56 12c-16 0-27 17-27 44 0 24 12 44 27 44s27-20 27-44c0-27-11-44-27-44Z"/><path d="M31 27c7-9 16-15 25-15s18 6 25 15" fill="none"/><path d="M40 49c4-4 8-4 12 0M60 49c4-4 8-4 12 0" fill="none"/><path d="M54 49v16h7" fill="none"/><path d="M46 78c5 4 15 4 20 0" fill="none"/>'
+ },
+ round:{
+  label:'Seu rosto parece redondo',
+  desc:'Contornos suaves, largura e comprimento parecidos, com bochechas cheias.',
+  tip:'Armações quadradas, retangulares ou gatinho criam contraste e dão mais definição.',
+  filter:'square',
+  svg:'<path d="M56 14C33 14 22 31 22 58c0 23 14 40 34 40s34-17 34-40c0-27-11-44-34-44Z"/><path d="M26 25c8-8 19-11 30-11s22 3 30 11" fill="none"/><path d="M38 50c4-4 9-4 13 0M61 50c4-4 9-4 13 0" fill="none"/><path d="M54 50v16h7" fill="none"/><path d="M46 77c5 4 15 4 20 0" fill="none"/>'
+ },
+ square:{
+  label:'Seu rosto parece quadrado',
+  desc:'Ângulos marcados, com testa, maçãs do rosto e maxilar em larguras próximas.',
+  tip:'Armações redondas, ovais ou gatinho com cantos arredondados suavizam o maxilar.',
+  filter:'round',
+  svg:'<path d="M28 21c0-5 4-9 9-9h38c5 0 9 4 9 9v45c0 18-13 33-28 33s-28-15-28-33V21Z"/><path d="M40 49c4-4 8-4 12 0M60 49c4-4 8-4 12 0" fill="none"/><path d="M54 49v16h7" fill="none"/><path d="M46 77c5 4 15 4 20 0" fill="none"/>'
+ },
+ elongated:{
+  label:'Seu rosto parece alongado',
+  desc:'Mais longo que largo, também chamado de retangular ou oblongo, com laterais mais retas.',
+  tip:'Armações quadradas ou redondas com lentes mais altas equilibram o comprimento.',
+  filter:'round',
+  svg:'<path d="M56 10c-16 0-23 13-23 36v26c0 18 10 30 23 30s23-12 23-30V46c0-23-7-36-23-36Z"/><path d="M34 24c6-8 13-14 22-14s16 6 22 14" fill="none"/><path d="M40 48c4-4 8-4 12 0M60 48c4-4 8-4 12 0" fill="none"/><path d="M54 48v16h7" fill="none"/><path d="M46 78c5 4 15 4 20 0" fill="none"/>'
+ },
+ heart:{
+  label:'Seu rosto parece coração',
+  desc:'Testa mais larga e rosto que afina em direção ao queixo (triângulo invertido).',
+  tip:'Óculos ovais, redondos ou gatinho com aro superior leve equilibram a parte de cima.',
+  filter:'oval',
+  svg:'<path d="M56 13c-17 0-29 12-29 31 0 21 15 39 29 55 14-16 29-34 29-55 0-19-12-31-29-31Z"/><path d="M31 26c7-8 16-13 25-13s18 5 25 13" fill="none"/><path d="M39 49c4-4 8-4 12 0M61 49c4-4 8-4 12 0" fill="none"/><path d="M54 49v16h7" fill="none"/><path d="M46 75c5 4 15 4 20 0" fill="none"/>'
+ },
+ triangle:{
+  label:'Seu rosto parece triangular',
+  desc:'Maxilar largo e testa mais estreita, com maior presença na parte inferior.',
+  tip:'Armações redondas e ovais com detalhes na parte superior equilibram o visual.',
+  filter:'round',
+  svg:'<path d="M56 14c-11 0-18 9-21 26l-9 34c-2 13 8 25 30 25s32-12 30-25l-9-34C74 23 67 14 56 14Z"/><path d="M27 25c6-7 14-11 29-11s23 4 29 11" fill="none"/><path d="M39 51c4-4 9-4 13 0M60 51c4-4 9-4 13 0" fill="none"/><path d="M54 51v15h7" fill="none"/><path d="M46 78c5 4 15 4 20 0" fill="none"/>'
+ }
+};
+
+const imgTag=(k,lazy=true)=>`<img src="${P[k][4]}" alt="${P[k][0]} — ${P[k][1]}"${lazy?' loading="lazy" decoding="async"':''}>`;
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),faceDlg=$('#face-dlg'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toFixed(2).replace('.',',');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const load=k=>{try{const v=JSON.parse(localStorage.getItem('ello.'+k));return Array.isArray(v)?v:[]}catch{return[]}};
+const save=()=>{try{localStorage.setItem('ello.cart',JSON.stringify(cart));localStorage.setItem('ello.wish',JSON.stringify(wish))}catch{}};
+let cart=load('cart'),wish=load('wish'),i=0,filter='all',sort='',grid=false,off=0,swapT,toastT,swiped=false;
+let fzStep=0,fzAnswers=[],fzShape=null;
+const setHash=u=>{try{history.replaceState(null,'',u)}catch{}};
+const idxs=P.map((_,k)=>k);
+const match=(k,f=filter)=>{
+ if(f==='all')return true;
+ if(f==='oval')return P[k][1].toLowerCase().includes('oval');
+ if(f==='rect')return P[k][1].toLowerCase().includes('retangular');
+ return P[k][3]===f||P[k][6]===f||(P[k][6]==='unisex'&&(f==='men'||f==='women'));
+};
+const list=()=>idxs.filter(k=>match(k));
+const cnt=f=>idxs.filter(k=>match(k,f)).length;
+const toast=t=>{(faceDlg.open?faceDlg:dlg.open?dlg:document.body).append($('#toast'));$('#toast').textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').textContent='',2500)};
+const setSortOpen=(v,focusOpt=false)=>{
+ const el=$('#sort'),btn=el?.querySelector('.sort-btn');
+ if(!el||!btn)return;
+ el.classList.toggle('open',v);
+ btn.setAttribute('aria-expanded',v);
+ if(v&&focusOpt)(el.querySelector('.sort-opt[aria-selected="true"]')||el.querySelector('.sort-opt'))?.focus({preventScroll:true});
+};
+const items=P.map((p,k)=>{
+ const b=document.createElement('button');
+ b.className='g';b.dataset.a='item';b.dataset.k=k;
+ b.setAttribute('aria-label',`Ver ${p[0]} ${p[1]}`);
+ b.innerHTML=imgTag(k,k>2);
+ $('#stage').append(b);return b;
+});
+function place(){
+ const L=list(),w=innerWidth,det=app.classList.contains('open'),onGrid=grid&&!det;
+ const aw=app.clientWidth||w,ah=app.clientHeight||innerHeight;
+ const side=matchMedia('(min-width:1024px) and (min-height:521px)').matches;
+ const cats=$('#cats'),views=$('.views');
+ const leftPx=onGrid?(side?cats.offsetLeft+cats.offsetWidth+28:12):0;
+ const rightPx=onGrid?(side?aw-Math.max(24,aw*.04):aw-12):aw;
+ const availW=Math.max(120,rightPx-leftPx);
+ const cols=w<=480?2:w<768?3:w<1024?4:Math.min(5,L.length);
+ const rows=Math.max(1,Math.ceil(L.length/cols));
+ const topPx=onGrid?(side?(rows>1?Math.max(views.offsetTop+views.offsetHeight+8,110):84):Math.max(cats.offsetTop+cats.offsetHeight,views.offsetTop+views.offsetHeight)+12):0;
+ const botPx=ah-(side?24:16);
+ const availH=Math.max(120,botPx-topPx);
+ const slotW=availW/cols,slotH=availH/rows;
+ const baseW=items[0].offsetWidth||280,baseH=items[0].offsetHeight||baseW;
+ const gridS=Math.min(w<768?.54:.5,(slotW*.95)/baseW,(slotH*.92)/baseH);
+ app.classList.toggle('grid-on',onGrid);
+ items.forEach((el,k)=>{
+  const n=L.indexOf(k);let r=n-L.indexOf(i);
+  if(r>L.length/2)r-=L.length;if(r<-L.length/2)r+=L.length;
+  const a=Math.abs(r),show=n>=0&&(det?!r:grid||a<3);
+  let v;
+  if(onGrid&&n>=0){
+   const row=Math.floor(n/cols),col=n%cols,inRow=Math.min(cols,L.length-row*cols);
+   const cx=leftPx+(availW-inRow*slotW)/2+(col+.5)*slotW;
+   const cy=topPx+(row+.5)*slotH;
+   v={x:((cx-aw*.5)/aw)*100,y:((cy-ah*.4)/ah)*100,s:gridS,o:1,b:0};
+  }else{
+   v=!r?{x:0,y:det?-5:0,s:1,o:1,b:0}:{x:r*(w<768?48:a>1?21:23),y:5,s:a>1?.35:.52,o:a>1?0:.68,b:2};
+  }
+  el.classList.toggle('act',!r);el.tabIndex=show&&v.o?0:-1;
+  el.style.cssText=`--x:${v.x}cqw;--y:${v.y}cqh;--s:${v.s};--o:${v.o};--b:${v.b}px;--sat:1;z-index:${3-a};visibility:${show?'visible':'hidden'};pointer-events:${v.o?'auto':'none'}`;
+ });
+ $('.info').style.visibility=grid?'hidden':'';
+}
+function text(){
+ const p=P[i];$('#name').textContent=p[0];$('#desc').textContent=`${p[1]} · R$ ${p[2]}`;
+ $('#detail').innerHTML=`<button class="x" data-a="back">← VOLTAR À VITRINE</button><button class="nx" style="left:8px" data-a="step" data-v="-1" aria-label="Modelo anterior">‹</button><button class="nx" style="right:8px" data-a="step" data-v="1" aria-label="Próximo modelo">›</button>
+ <div><h2 id="dname" tabindex="-1">${p[0]}</h2><p>${p[1]} · Polarizado UV400 Cat. 3</p><p>Acabamento: ${p[5]} · ${p[7]} mm · Estojo incluso</p><p>Frete grátis acima de R$ 250 · Devolução em 30 dias · Garantia de 2 anos</p></div>
+ <div class="buy"><b>R$ ${p[2]}</b><span>${p[5]}</span><button class="pill pill-primary" data-a="add">ADICIONAR AO CARRINHO</button><button class="pill" data-a="heart" data-k="${i}">${wish.includes(i)?'♥ SALVO':'♡ SALVAR NOS FAVORITOS'}</button></div>`;
+}
+function show(k){i=k;const b=$('.info');b.classList.add('swap');clearTimeout(swapT);swapT=setTimeout(()=>{text();b.classList.remove('swap')},rm?0:220);place()}
+function step(n){const L=list();show(L[(L.indexOf(i)+n+L.length)%L.length]);if(app.classList.contains('open')){clearTimeout(swapT);text();$('.info').classList.remove('swap');setHash('#produto-'+P[i][0].toLowerCase())}}
+function setDetailOpen(v,k=i){
+ clearTimeout(swapT);$('.info').classList.remove('swap');
+ if(v){off=document.activeElement;i=k;if(!match(k))setFilter('all')}
+ text();app.classList.toggle('open',v);place();
+ setHash(v?'#produto-'+P[i][0].toLowerCase():location.pathname);
+ setTimeout(()=>{if(v)$('#dname').focus({preventScroll:true});else off&&off.focus?.({preventScroll:true})},rm?0:500);
+}
+function renderBanner(){
+ const bn=$('#face-banner');
+ if(!fzShape){bn.classList.remove('show');bn.innerHTML='';return}
+ const info=FACE_INFO[fzShape];
+ bn.classList.add('show');
+ bn.innerHTML=`<div><strong>${info.label}</strong> — ${info.tip}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pill" data-a="faceOpen">REFAZER TESTE</button><button type="button" class="pill" data-a="filter" data-v="all" data-stay="1">VER TODOS</button></div>`;
+}
+function setFilter(f,clearFace=true){
+ filter=f;
+ if(clearFace){fzShape=null;renderBanner()}
+ if(!match(i))i=list()[0]??0;
+ document.querySelectorAll('.shape-card').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===f));
+ document.querySelectorAll('.fp-card').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===fzShape));
+ text();catalog();place();
+}
+function calcFace(){
+ const scores={oval:0,round:0,square:0,elongated:0,heart:0,triangle:0};
+ fzAnswers.forEach((optIdx,qIdx)=>{
+  const s=FACE_Q[qIdx]?.opts[optIdx]?.s||{};
+  Object.entries(s).forEach(([k,v])=>scores[k]=(scores[k]||0)+v);
+ });
+ return Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+}
+function renderFaceQuiz(){
+ const top=`<div class="fz-top"><span class="fz-kicker">${fzStep<3?'DESCUBRA SEU FORMATO':'SEU RESULTADO'}</span><button type="button" class="fz-close" data-a="faceClose" aria-label="Fechar">✕</button></div>`;
+ if(fzStep<3){
+  const q=FACE_Q[fzStep];
+  const bars=[0,1,2].map(n=>`<i class="${n<=fzStep?'on':''}"></i>`).join('');
+  const opts=q.opts.map((o,idx)=>`<button type="button" class="fz-opt" data-a="facePick" data-v="${idx}"><div><strong>${o.t}</strong><span>${o.d}</span></div><span class="arw" aria-hidden="true">→</span></button>`).join('');
+  $('#face-body').innerHTML=`${top}<div class="fz-steps" aria-hidden="true">${bars}</div><p class="fz-kicker" style="margin-bottom:8px">PERGUNTA ${fzStep+1} DE 3</p><h2 class="fz-title">${q.title}</h2><p class="fz-hint">${q.hint}</p><div class="fz-opts">${opts}</div><div class="fz-foot">${fzStep>0?'<button type="button" class="fz-back" data-a="faceBack">← Voltar</button>':'<span></span>'}<span>Tudo acontece aqui. Não precisamos de fotos ou dados pessoais.</span></div>`;
+ }else{
+  const key=fzShape||calcFace();
+  const info=FACE_INFO[key];
+  $('#face-body').innerHTML=`${top}<div class="fz-result"><div class="fz-avatar"><svg width="104" height="116" viewBox="0 0 112 118" fill="rgba(214,225,227,.16)" stroke="#d6e1e3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${info.svg}</svg></div><h2 class="fz-title">${info.label}</h2><p class="fz-hint" style="margin-bottom:10px">${info.desc}</p><p class="fz-disclaimer">Esta é uma sugestão baseada nas suas respostas. Rostos reais podem combinar mais de um formato.</p><button type="button" class="pill pill-primary" data-a="faceApply" data-v="${key}">VER MINHAS RECOMENDAÇÕES →</button><button type="button" class="fz-retry" data-a="faceRetry">REFAZER O TESTE</button></div>`;
+ }
+}
+function openFaceQuiz(presetKey=null){
+ if(presetKey&&FACE_INFO[presetKey]){fzShape=presetKey;fzStep=3}
+ else{fzStep=0;fzAnswers=[];fzShape=null}
+ renderFaceQuiz();
+ if(!faceDlg.open)faceDlg.showModal();
+}
+function catalog(){
+ const F={all:'Todos',men:'Masculino',women:'Feminino',square:'Quadrado',cat:'Gatinho',round:'Redondo',oval:'Oval',rect:'Retangular'};
+ const side=([v,n])=>`<button data-a="filter" data-v="${v}" data-stay="1" aria-pressed="${v===filter}"><span class="nm">${n}</span><span class="ct">${String(cnt(v)).padStart(2,'0')}</span></button>`;
+ const entries=Object.entries(F);
+ $('#cats').innerHTML=`<span class="cl">Filtrar</span>${entries.slice(0,3).map(side).join('')}<div class="sep" aria-hidden="true"></div><span class="cl">Formato</span>${entries.slice(3).map(side).join('')}`;
+ const chips=entries.map(([v,n])=>`<button class="pill" data-a="filter" data-v="${v}" data-stay="1" aria-pressed="${v===filter}">${n}</button>`).join('');
+ const cur=SO.find(o=>o[0]===sort)||SO[0];
+ const sortUI=`<div class="sort" id="sort"><button type="button" class="sort-btn" data-a="sortToggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu" aria-label="Ordenar coleção: ${cur[1]}"><span class="sl">Ordenar</span><span class="sv">${cur[1]}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="sort-menu" id="sort-menu" role="listbox" aria-label="Opções de ordenação">${SO.map(([v,l])=>`<button type="button" class="sort-opt" role="option" data-a="sortPick" data-v="${v}" aria-selected="${v===sort}" tabindex="-1"><span>${l}</span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></button>`).join('')}</div></div>`;
+ $('#bar').innerHTML=chips+sortUI;
+ $('#cards').innerHTML=list().sort((a,b)=>sort*(P[a][2]-P[b][2])).map(k=>`<article class="card"><button data-a="open" data-k="${k}" aria-label="Ver ${P[k][0]}">${imgTag(k)}</button><h3>${P[k][0]}</h3><p>${P[k][1]} · R$ ${P[k][2]}</p><button class="pill pill-primary" data-a="add" data-k="${k}">ADICIONAR AO CARRINHO</button><button class="pill" data-a="heart" data-k="${k}" aria-label="Favoritar ${P[k][0]}" aria-pressed="${wish.includes(k)}">♥</button></article>`).join('');
+}
+const badge=()=>{const n=cart.reduce((s,x)=>s+x.qty,0);$('#count').textContent=n||''};
+function add(k,fly){
+ const x=cart.find(x=>x.k===k);
+ x?x.qty++:cart.push({k,name:P[k][0],variant:P[k][5],price:P[k][2],qty:1});
+ save();badge();toast(`${P[k][0]} adicionado ao carrinho`);
+ if(rm||!fly||dlg.open||faceDlg.open)return;
+ const a=items[k].getBoundingClientRect(),t=$('#bag').getBoundingClientRect(),f=document.createElement('div');
+ f.className='fly';f.innerHTML=imgTag(k,false);f.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:45`;document.body.append(f);
+ f.animate([{transform:'none'},{transform:`translate(${t.left-a.left-a.width/2}px,${t.top-a.top-a.height/2}px) scale(.08)`}],{duration:700,easing:'cubic-bezier(.55,0,.2,1)'}).onfinish=()=>f.remove();
+}
+let coupon=false,view='';
+const modal=(title,html,v='')=>{view=v;$('#dt').textContent=title;$('#db').innerHTML=html;if(!dlg.open)dlg.showModal()};
+const empty=t=>`<p>${t}</p><button class="pill" data-a="explore">EXPLORAR COLEÇÃO</button>`;
+function totals(){const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),d=coupon?sub*.1:0,ship=sub-d>250?0:15;return{sub,d,ship,total:sub-d+ship}}
+function bag(){
+ const t=totals();
+ modal('Seu carrinho',cart.length?cart.map((x,n)=>`<div class="row">${imgTag(x.k,false)}<div><h3>${x.name}</h3><p>${x.variant} · R$ ${x.price}</p><button data-a="qty" data-k="${n}" data-v="-1" aria-label="Diminuir">−</button> ${x.qty} <button data-a="qty" data-k="${n}" data-v="1" aria-label="Aumentar">+</button> <button data-a="del" data-k="${n}">Remover</button></div></div>`).join('')+`<form id="coupon"><input aria-label="Cupom" placeholder="Cupom: ELLO10"><button class="pill">APLICAR</button></form><p>Subtotal R$ ${fmt(t.sub)}<br>Desconto −R$ ${fmt(t.d)}<br>Frete ${t.ship?'R$ 15,00 · grátis acima de R$ 250':'grátis'}</p><h3>Total R$ ${fmt(t.total)}</h3><button class="pill" data-a="checkout">FINALIZAR COMPRA</button>`:empty('Seu carrinho está vazio.'),'bag');
+}
+const wishlist=()=>modal('Favoritos',wish.length?wish.map(k=>`<div class="row">${imgTag(k,false)}<div><h3>${P[k][0]}</h3><button data-a="move" data-k="${k}">Mover para o carrinho</button> <button data-a="heart" data-k="${k}">Remover</button></div></div>`).join(''):empty('Nenhum favorito ainda.'),'wish');
+function results(q){const t=norm(q),r=idxs.filter(k=>norm([P[k][0],P[k][1],P[k][3],SH[P[k][3]],P[k][5]].join(' ')).includes(t));$('#res').innerHTML=r.map(k=>`<div class="row">${imgTag(k,false)}<button data-a="open" data-k="${k}">${P[k][0]} · R$ ${P[k][2]}</button></div>`).join('')||'<p>Nenhum resultado. Tente “dourado” ou “tartaruga”.</p>'}
+const INFO={Frete:'Grátis acima de R$ 250; abaixo disso, R$ 15.',Devoluções:'30 dias, sem uso e com o estojo.',Privacidade:'Esta demonstração armazena seu carrinho e favoritos apenas neste navegador.',Termos:'Loja de demonstração. Nenhuma venda real é realizada.',Contato:'contato@example.com'};
+const menu=v=>{$('#nav').classList.toggle('show',v);$('.burger').setAttribute('aria-expanded',v)};
+const toTop=()=>scrollTo({top:0,behavior:rm?'auto':'smooth'});
+const act={
+ menu:()=>menu(!$('#nav').classList.contains('show')),
+ home:()=>{dlg.close();faceDlg.close();menu(false);setDetailOpen(false);setFilter('all');toTop()},
+ filter:(k,v,b)=>{setFilter(v);if(b.dataset.scroll||!b.dataset.stay){setDetailOpen(false);$('#collection').scrollIntoView()}},
+ faceOpen:()=>openFaceQuiz(null),
+ facePicker:(k,v,b)=>{const p=$('#face-picker'),open=!p.classList.contains('open');p.classList.toggle('open',open);b.setAttribute('aria-expanded',open)},
+ faceResult:(k,v)=>openFaceQuiz(v),
+ facePick:(k,v)=>{fzAnswers[fzStep]=+v;fzStep++;renderFaceQuiz()},
+ faceBack:()=>{fzStep=Math.max(0,fzStep-1);renderFaceQuiz()},
+ faceRetry:()=>openFaceQuiz(null),
+ faceClose:()=>faceDlg.close(),
+ faceApply:(k,v)=>{
+  const info=FACE_INFO[v]||FACE_INFO.oval;
+  fzShape=v;
+  setFilter(info.filter,false);
+  renderBanner();
+  faceDlg.close();
+  setDetailOpen(false);
+  $('#collection').scrollIntoView();
+  toast(`${info.label} — recomendações aplicadas`);
+ },
+ sortToggle:()=>{const el=$('#sort');setSortOpen(el&&!el.classList.contains('open'))},
+ sortPick:(k,v)=>{sort=v;catalog();$('.sort-btn')?.focus({preventScroll:true})},
+ view:(k,v)=>{grid=v==='1';document.querySelectorAll('[data-a=view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));place()},
+ item:k=>{if(swiped)return;k===i||grid?setDetailOpen(true,k):show(k)},
+ open:k=>{dlg.close();faceDlg.close();toTop();setDetailOpen(true,k)},
+ detail:()=>setDetailOpen(true),back:()=>setDetailOpen(false),step:(k,v)=>step(+v),
+ add:(k,v,b)=>add(isNaN(k)?i:k,!b.closest('.card')),
+ heart:k=>{const had=wish.includes(k);wish=had?wish.filter(x=>x!==k):[...wish,k];save();text();catalog();if(view==='wish'&&dlg.open)wishlist();toast(had?'Removido dos favoritos':'Salvo nos favoritos')},
+ move:k=>{add(k);wish=wish.filter(x=>x!==k);save();catalog();text();wishlist()},
+ bag,wish:wishlist,
+ search:()=>{modal('Buscar','<input id="q" type="search" aria-label="Buscar" placeholder="Nome, cor ou formato"><div id="res"></div>');results('');$('#q').focus()},
+ qty:(k,v)=>{cart[k].qty+=+v;if(cart[k].qty<1)cart.splice(k,1);save();badge();bag()},
+ del:k=>{cart.splice(k,1);save();badge();bag();toast('Removido do carrinho')},
+ checkout:()=>modal('Finalizar compra',`<form id="order"><input required placeholder="Nome completo" aria-label="Nome completo" autocomplete="name"><input required type="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email"><input required placeholder="Endereço" aria-label="Endereço" autocomplete="street-address"><input required minlength="4" placeholder="CEP" aria-label="CEP" autocomplete="postal-code"><button class="pill">FAZER PEDIDO · R$ ${fmt(totals().total)}</button></form><p>Pedido de demonstração: nenhum pagamento é cobrado.</p>`),
+ info:(k,v)=>modal(v,`<p>${INFO[v]}</p>`),
+ explore:()=>{dlg.close();setDetailOpen(false);setFilter('all');$('#collection').scrollIntoView()},
+ close:()=>dlg.close()
+};
+addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');
+ if(!e.target.closest('header'))menu(false);
+ if(!e.target.closest('.sort'))setSortOpen(false);
+ if(b){act[b.dataset.a](b.dataset.k===undefined?NaN:+b.dataset.k,b.dataset.v,b);if(b.closest('#nav'))menu(false)}
+ else{
+  if(e.target.closest('#nav a'))menu(false);
+  if((e.target===app||e.target.id==='detail')&&app.classList.contains('open'))setDetailOpen(false);
+  if(e.target===faceDlg)faceDlg.close();
+ }
+});
+addEventListener('focusin',e=>{if(!e.target.closest('.sort'))setSortOpen(false)});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='coupon'){coupon=f[0].value.trim().toUpperCase()==='ELLO10';bag();toast(coupon?'10% aplicado':'Cupom inválido')}
+ else if(f.id==='order'){const id='EL-'+Date.now().toString().slice(-6);cart=[];coupon=false;save();badge();modal('Pedido confirmado',`<p>Pedido ${id}. Este é um pedido de demonstração.</p>`)}
+ else{f.reset();toast('Inscrição confirmada. Use ELLO10 para 10% off.')}
+});
+addEventListener('input',e=>{if(e.target.id==='q')results(e.target.value)});
+addEventListener('keydown',e=>{
+ if(dlg.open||faceDlg.open||e.target.matches('input,select'))return;
+ const sortEl=$('#sort');
+ if(sortEl&&sortEl.classList.contains('open')){
+  const opts=[...sortEl.querySelectorAll('.sort-opt')];
+  const idx=opts.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();setSortOpen(false);sortEl.querySelector('.sort-btn').focus();return}
+  if(e.key==='ArrowDown'){e.preventDefault();opts[(idx+1)%opts.length].focus();return}
+  if(e.key==='ArrowUp'){e.preventDefault();opts[(idx-1+opts.length)%opts.length].focus();return}
+  if(e.key==='Home'){e.preventDefault();opts[0].focus();return}
+  if(e.key==='End'){e.preventDefault();opts[opts.length-1].focus();return}
+ }else if(sortEl&&e.target.closest('.sort-btn')&&/Arrow(Down|Up)/.test(e.key)){
+  e.preventDefault();setSortOpen(true,true);return;
+ }
+ if(e.key==='Escape'){menu(false);if(app.classList.contains('open'))setDetailOpen(false)}
+ else if(/Arrow(Left|Right)/.test(e.key)&&scrollY<innerHeight/2)step(e.key==='ArrowRight'?1:-1);
+});
+const stage=$('#stage');let start,last=0;
+stage.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];swiped=false});
+stage.addEventListener('pointerup',e=>{if(!start||grid)return;const x=e.clientX-start[0],y=e.clientY-start[1];start=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.4){swiped=true;step(x<0?1:-1)}});
+stage.addEventListener('pointercancel',()=>start=null);
+stage.addEventListener('wheel',e=>{if(grid||Date.now()-last<650||Math.abs(e.deltaX)<=24||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;last=Date.now();step(e.deltaX>0?1:-1)},{passive:true});
+addEventListener('resize',place);
+catalog();text();place();badge();
+const enter=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.add('in')));
+window.elloIntro?window.elloIntro.then(enter):enter();
+const hit=P.findIndex(p=>location.hash==='#produto-'+p[0].toLowerCase());if(hit>=0)setDetailOpen(true,hit);
+})();
+</script></body></html>

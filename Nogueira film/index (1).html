@@ -2286,6 +2286,13 @@
       .cta-desc { margin-inline:0; }
       .cta-actions, .cta-copy-row { justify-content:flex-start; }
     }
+    .price-list { margin-top:2.25rem; max-width:44rem; display:flex; flex-direction:column; gap:.75rem; }
+    .price-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.35rem; border-radius:1.25rem; background:var(--surface); border:1px solid var(--border); }
+    .price-row strong { display:block; font-size:1.1rem; }
+    .price-row small { display:block; font-size:.875rem; color:var(--muted); }
+    .price-row b { font-family:var(--font-display); font-size:2.1rem; font-weight:800; color:var(--muted); white-space:nowrap; }
+    .price-row.is-main, .price-row:hover { border-color:#2F6BFF; background:#111C3D; }
+    .price-row.is-main b, .price-row:hover b { color:#fff; }
   </style>
 </head>
 
@@ -2456,6 +2463,15 @@
             Escolha o escopo que faz mais sentido para o momento da sua marca. O orçamento final é passado direto no WhatsApp conforme duração e volume.
           </p>
         </div>
+
+        <ul class="price-list reveal">
+          <li><a class="price-row is-main" data-wpp="preco_negocio" href="https://wa.me/5535991340036" target="_blank" rel="noopener noreferrer">
+            <span><strong>Vídeo para negócio</strong><small>barbearias, lojas, restaurantes</small></span><b>R$ 749</b></a></li>
+          <li><a class="price-row" data-wpp="preco_anuncio" href="https://wa.me/5535991340036" target="_blank" rel="noopener noreferrer">
+            <span><strong>Anúncio animado</strong><small>lojas no Instagram e no TikTok</small></span><b>R$ 610</b></a></li>
+          <li><a class="price-row" data-wpp="preco_episodio" href="https://wa.me/5535991340036" target="_blank" rel="noopener noreferrer">
+            <span><strong>Episódio com marca</strong><small>publis com o personagem Nogueira</small></span><b>R$ 1.390</b></a></li>
+        </ul>
 
         <div id="plans-grid" class="plans-grid"></div>
       </div>
@@ -2956,6 +2972,9 @@
 
       // Mensagens específicas por botão/origem
       messages: {
+        preco_negocio: 'Olá! Vi no site o "Vídeo para negócio" por R$ 749 e quero saber mais.',
+        preco_anuncio: 'Olá! Vi no site o "Anúncio animado" por R$ 610 e quero saber mais.',
+        preco_episodio: 'Olá! Vi no site o "Episódio com marca" por R$ 1.390 e quero saber mais.',
         header: 'Olá, vim pelo site da Nogueira Film e quero pedir um orçamento de vídeo com IA.',
         hero: 'Olá, vim pelo site da Nogueira Film e gostaria de um orçamento para produzir vídeos com IA para minha empresa.',
         comparativo: 'Olá, vi o comparativo no site da Nogueira Film e quero entender quanto fica um vídeo para a minha empresa.',

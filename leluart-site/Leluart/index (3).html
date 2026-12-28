@@ -36,6 +36,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Visualizador 3D do elemento LELUART -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
   <!-- Dados Estruturados (SEO Local + FAQ) -->
   <script type="application/ld+json">
   {
@@ -552,18 +555,34 @@
     }
     .hero-poster:hover { transform: rotate(0deg); }
     .hero-poster-frame {
+      position: relative;
+      isolation: isolate;
       border: 2.5px solid var(--ink);
-      background: var(--yellow);
+      background: linear-gradient(
+        180deg,
+        var(--yellow) 0%,
+        var(--yellow) 54%,
+        var(--orange) 54%,
+        var(--orange) 100%
+      );
       aspect-ratio: 578 / 498;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .hero-poster-frame img {
+    .hero-poster-frame model-viewer {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      background: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: var(--ink);
+      --progress-bar-height: 4px;
+    }
+    .hero-poster-frame model-viewer:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: -5px;
     }
     .poster-meta {
       margin-top: 0.6rem;
@@ -1855,7 +1874,26 @@
 
               <div class="nb-card-lg hero-poster">
                 <div class="hero-poster-frame">
-                  <img data-logo src="logo-leluart.png" alt="Logo oficial LELUART Cabelos" />
+                  <!--
+                    Mantenha o arquivo Leluart.glb na mesma pasta deste index.html.
+                    O modelo abaixo gira continuamente e também pode ser arrastado no celular.
+                  -->
+                  <model-viewer
+                    src="Leluart.glb"
+                    alt="Elemento 3D da identidade visual LELUART Cabelos"
+                    auto-rotate
+                    auto-rotate-delay="0"
+                    rotation-per-second="24deg"
+                    camera-controls
+                    interaction-prompt="none"
+                    camera-orbit="0deg 75deg auto"
+                    field-of-view="30deg"
+                    exposure="1.15"
+                    shadow-intensity="0.8"
+                    shadow-softness="0.8"
+                    loading="eager"
+                    reveal="auto"
+                  ></model-viewer>
                 </div>
                 <div class="poster-meta">
                   <span>@leluart_cabelos</span>

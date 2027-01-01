@@ -1,0 +1,4 @@
+{"name":"nogueira-film","private":true,"type":"module",
+"scripts":{"migrar":"node scripts/migrar.mjs","predev":"npm run migrar","dev":"vite","prebuild":"npm run migrar","build":"vite build","preview":"vite preview"},
+"dependencies":{"@gsap/react":"^2.1.2","gsap":"^3.13.0","react":"^19.0.0","react-dom":"^19.0.0"},
+"devDependencies":{"@vitejs/plugin-react":"^4.3.4","vite":"^6.0.0"}}

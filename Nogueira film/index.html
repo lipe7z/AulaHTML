@@ -832,10 +832,20 @@
     }
 
     /* Vitrine */
+    #vitrine .section-head {
+      text-align: center;
+    }
+
+    #vitrine .section-subtitle {
+      margin-inline: auto;
+    }
+
     .vitrine-track {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
+      max-width: 760px;
+      margin-inline: auto;
     }
 
     .video-card {
@@ -2024,6 +2034,9 @@
       .hero-media { justify-content: center; }
       .hero-shot-wrap { max-width: 300px; }
 
+      #vitrine .section-head { text-align: left; }
+      #vitrine .section-subtitle { margin-inline: 0; }
+
       .vitrine-track {
         display: flex;
         overflow-x: auto;
@@ -2499,14 +2512,6 @@
         duration: "0:25",
         title: "A Limonada — Tudo Vendido",
         description: "Uma menina vende limonada e um cliente muda o dia da família.",
-        poster: ""
-      },
-      {
-        file: "melhor-funcionario.mp4.mp4",
-        category: "Histórias para Redes",
-        duration: "0:18",
-        title: "O Melhor Funcionário",
-        description: "Sátira corporativa em 3D com contraste visual e final marcante.",
         poster: ""
       }
     ];
